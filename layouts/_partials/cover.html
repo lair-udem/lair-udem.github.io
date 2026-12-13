@@ -1,0 +1,6 @@
+{{- /* Returns the page's cover image resource (front matter "cover", else cover.*, else first image), or nothing. */ -}}
+{{- $r := "" -}}
+{{- with .Params.cover }}{{ $r = $.Resources.Get . }}{{ end -}}
+{{- if not $r }}{{ $r = .Resources.GetMatch "cover.*" }}{{ end -}}
+{{- if not $r }}{{ $r = index (.Resources.ByType "image") 0 }}{{ end -}}
+{{- return $r -}}

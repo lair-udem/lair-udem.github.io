@@ -1,0 +1,19 @@
+{{- /* Related news and publications for a project or tool page.
+News items link to projects with front matter  projects: [folder-name].
+Publications link with  related: [folder-name]  in data/publications.yaml. */ -}}
+{{- $key := path.Base .File.Dir }}
+{{- $news := where (where .Site.RegularPages "Section" "news") "Params.projects" "intersect" (slice $key) }}
+{{- with $news }}
+<section class="related">
+  <h2>{{ i18n "relatedNews" }}</h2>
+  <div class="grid grid-3">{{ range . }}{{ partial "card.html" . }}{{ end }}</div>
+</section>
+{{- end }}
+{{- $pubs := slice }}
+{{- range hugo.Data.publications }}{{ if in (.related | default slice) $key }}{{ $pubs = $pubs | append . }}{{ end }}{{ end }}
+{{- with $pubs }}
+<section class="related">
+  <h2>{{ i18n "relatedPublications" }}</h2>
+  <div class="pubs">{{ range . }}{{ partial "publication.html" (dict "p" . "page" $) }}{{ end }}</div>
+</section>
+{{- end }}

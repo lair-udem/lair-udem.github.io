@@ -1,0 +1,5 @@
+---
+title: Équipe
+aliases:
+- /equipe/
+---

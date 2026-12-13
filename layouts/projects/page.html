@@ -1,0 +1,44 @@
+{{ define "main" }}
+<article class="project">
+  {{- with partial "cover.html" . }}
+  <div class="cover">{{ partial "img.html" (dict "res" . "alt" $.Title "widths" (slice 800 1400 2000 2600) "eager" true) }}</div>
+  {{- end }}
+  <div class="wrap narrow">
+    <header class="page-head">
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
+      <p class="meta">{{ with .Params.category }}{{ i18n . }} · {{ end }}{{ .Date.Year }}</p>
+    </header>
+    <div class="prose">{{ .Content }}</div>
+  </div>
+
+  {{- with .Params.videos }}
+  <div class="wrap">{{ partial "videos.html" $ }}</div>
+  {{- end }}
+
+  {{- $gallery := .Resources.Match "gallery/*" }}
+  {{- with $gallery }}
+  <section class="wrap gallery" aria-label="{{ i18n "gallery" }}">
+    {{- range . }}
+    {{- $big := .Resize "2000x webp" }}
+    <a href="{{ $big.RelPermalink }}" class="gallery-item" data-w="{{ $big.Width }}" data-h="{{ $big.Height }}">
+      {{ partial "img.html" (dict "res" . "alt" "" "widths" (slice 400 700 1000) "sizes" "(max-width: 700px) 100vw, 33vw") }}
+    </a>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  <div class="wrap">{{ partial "related.html" . }}</div>
+
+  <nav class="wrap pager">
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+  </nav>
+</article>
+<dialog class="lightbox" aria-label="{{ i18n "gallery" }}">
+  <button class="lb-close" aria-label="{{ i18n "close" }}">×</button>
+  <button class="lb-prev" aria-label="{{ i18n "previous" }}">‹</button>
+  <img alt="">
+  <button class="lb-next" aria-label="{{ i18n "next" }}">›</button>
+</dialog>
+{{ end }}

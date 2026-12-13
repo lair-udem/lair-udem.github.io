@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="wrap narrow">
+  <header class="page-head"><h1>{{ .Title }}</h1></header>
+  {{ with .Content }}<div class="prose lead">{{ . }}</div>{{ end }}
+  <input class="pub-filter" type="search" placeholder="{{ i18n "searchPublications" }}" aria-label="{{ i18n "searchPublications" }}">
+  {{- $pubs := hugo.Data.publications }}
+  {{- $years := slice }}
+  {{- range $pubs }}{{ $years = $years | append (.year | default 0) }}{{ end }}
+  {{- range sort (uniq $years) "value" "desc" }}
+  {{- $y := . }}
+  <section class="pub-year">
+    <h2>{{ if $y }}{{ $y }}{{ else }}—{{ end }}</h2>
+    <div class="pubs">
+      {{- range $pubs }}{{ if eq (.year | default 0) $y }}{{ partial "publication.html" (dict "p" . "page" $) }}{{ end }}{{ end }}
+    </div>
+  </section>
+  {{- end }}
+</div>
+{{ end }}

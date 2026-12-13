@@ -1,0 +1,16 @@
+{{- /* Renders front matter "videos": list of "youtube:ID" or "vimeo:ID". */ -}}
+{{- with .Params.videos }}
+<div class="videos">
+  {{- range . }}
+  {{- $p := split . ":" }}
+  {{- $id := index $p 1 }}
+  <div class="video">
+    {{- if eq (index $p 0) "youtube" }}
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ $id }}" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    {{- else }}
+    <iframe src="https://player.vimeo.com/video/{{ $id }}?dnt=1" title="Vimeo video" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>
+{{- end }}

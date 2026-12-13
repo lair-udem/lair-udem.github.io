@@ -1,0 +1,36 @@
+news: News
+projects: Projects
+tools: Tools
+publications: Publications
+team: Team
+about: About
+all: All
+pavilion: Pavilion
+object: Object
+latestNews: Latest news
+allNews: All news
+allProjects: All projects
+selectedProjects: Projects
+relatedNews: Related news
+relatedPublications: Related publications
+relatedProject: Project
+gallery: Gallery
+videos: Videos
+abstract: Abstract
+bibtex: BibTeX
+copy: Copy
+copied: Copied
+searchPublications: Filter publications…
+openPositions: Open positions
+email: Email
+readMore: Read more
+previous: Previous
+next: Next
+skip: Skip to content
+close: Close
+footerTagline: is the Laboratory for Architecture, Informatics, and Robotics
+footerUnit: A research unit at the School of Architecture, Faculty of Environmental Design, Université de Montréal
+notFound: Page not found
+notFoundText: This page does not exist or has moved.
+backHome: Back to the home page
+rss: RSS feed

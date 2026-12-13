@@ -1,0 +1,25 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="{{ .Site.Home.RelPermalink }}" aria-label="LAIR – {{ .Site.Home.Title }}">
+      {{- with resources.Get "img/logo.png" }}{{ with .Resize "200x webp" }}<img src="{{ .RelPermalink }}" width="100" height="{{ div (mul .Height 100) .Width }}" alt="LAIR">{{ end }}{{ end -}}
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+    <nav id="nav" class="nav">
+      <ul>
+        {{- $current := . }}
+        {{- range .Site.Menus.main }}
+        {{- $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) (and .Page (eq $current.Section .Page.Section) (ne $current.Kind "home")) }}
+        <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ i18n .Identifier }}</a></li>
+        {{- end }}
+        <li class="lang">
+          {{- $other := "" }}
+          {{- range hugo.Sites }}{{ if ne .Language.Lang $.Site.Language.Lang }}{{ $other = .Language }}{{ end }}{{ end }}
+          {{- $target := "" }}
+          {{- range .Translations }}{{ if eq .Language.Lang $other.Lang }}{{ $target = .RelPermalink }}{{ end }}{{ end }}
+          {{- if not $target }}{{ $target = printf "/%s/" $other.Lang | relURL }}{{ end }}
+          <a href="{{ $target }}" hreflang="{{ $other.Lang }}" lang="{{ $other.Lang }}">{{ $other.Label }}</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

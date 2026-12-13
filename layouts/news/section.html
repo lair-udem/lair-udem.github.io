@@ -1,0 +1,26 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="page-head"><h1>{{ .Title }}</h1></header>
+  {{- $pager := .Paginate .Pages.ByDate.Reverse }}
+  <div class="news-list">
+    {{- range $pager.Pages }}
+    <article class="news-item">
+      <a class="news-img" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+        {{- with partial "cover.html" . }}{{ partial "img.html" (dict "res" . "alt" "" "ratio" "4x3" "widths" (slice 400 800) "sizes" "(max-width: 700px) 100vw, 320px") }}{{ end }}
+      </a>
+      <div>
+        <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p>{{ .Summary | plainify | truncate 260 }}</p>
+      </div>
+    </article>
+    {{- end }}
+  </div>
+  {{- if gt $pager.TotalPages 1 }}
+  <nav class="pager">
+    {{ with $pager.Prev }}<a href="{{ .URL }}">← {{ i18n "previous" }}</a>{{ else }}<span></span>{{ end }}
+    {{ with $pager.Next }}<a href="{{ .URL }}">{{ i18n "next" }} →</a>{{ end }}
+  </nav>
+  {{- end }}
+</div>
+{{ end }}

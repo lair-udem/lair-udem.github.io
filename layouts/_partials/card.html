@@ -1,0 +1,19 @@
+{{- /* Card for a project, news item or tool. Context: page. */ -}}
+{{- $logo := eq .Section "tools" }}
+<article class="card{{ if $logo }} card-logo{{ end }}"{{ with .Params.category }} data-category="{{ . }}"{{ end }}>
+  <a href="{{ .RelPermalink }}">
+    <div class="card-img">
+      {{- with partial "cover.html" . }}
+      {{ partial "img.html" (dict "res" . "alt" "" "ratio" (cond $logo "" "4x3") "widths" (slice 400 700 1000) "sizes" "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw") }}
+      {{- end }}
+    </div>
+    <h3>{{ .Title }}</h3>
+    {{- if eq .Section "news" }}
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
+    {{- else if .Params.category }}
+    <p class="meta">{{ i18n .Params.category }} · {{ .Date.Year }}</p>
+    {{- else if .Params.subtitle }}
+    <p class="meta">{{ .Params.subtitle }}</p>
+    {{- end }}
+  </a>
+</article>

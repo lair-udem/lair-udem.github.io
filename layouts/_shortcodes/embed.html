@@ -1,0 +1,4 @@
+{{- /* Embed an external page (interactive app, etc.): {{< embed src="https://..." ratio="16/9" >}} */ -}}
+<div class="embed" style="aspect-ratio: {{ .Get "ratio" | default "16/9" }}">
+  <iframe src="{{ .Get "src" }}" loading="lazy" title="{{ .Get "title" | default "Embedded content" }}" allowfullscreen></iframe>
+</div>

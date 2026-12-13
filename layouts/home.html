@@ -1,0 +1,51 @@
+{{ define "main" }}
+{{- $projects := where .Site.RegularPages "Section" "projects" }}
+{{- $featured := (where $projects "Params.featured" true).ByWeight }}
+{{- with $featured }}
+<section class="hero" aria-roledescription="carousel" aria-label="{{ i18n "projects" }}">
+  {{- range $i, $p := . }}
+  <a class="slide{{ if eq $i 0 }} is-active{{ end }}" href="{{ .RelPermalink }}" aria-hidden="{{ if eq $i 0 }}false{{ else }}true{{ end }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>
+    {{- with partial "cover.html" . }}
+    {{ partial "img.html" (dict "res" . "alt" "" "ratio" "16x9" "widths" (slice 800 1400 2000 2600) "eager" (eq $i 0)) }}
+    {{- end }}
+    <div class="slide-caption">
+      <h2>{{ .Title }}</h2>
+      {{ with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
+    </div>
+  </a>
+  {{- end }}
+  {{- if gt (len .) 1 }}
+  <div class="hero-dots" role="tablist">
+    {{- range $i, $p := . }}
+    <button role="tab" aria-label="{{ .Title }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"></button>
+    {{- end }}
+  </div>
+  {{- end }}
+</section>
+{{- end }}
+
+<section class="wrap intro">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</section>
+
+{{- $news := first .Site.Params.homeNews (where .Site.RegularPages "Section" "news").ByDate.Reverse }}
+{{- with $news }}
+<section class="wrap block">
+  <div class="block-head"><h2>{{ i18n "latestNews" }}</h2>{{ with site.GetPage "/news" }}<a href="{{ .RelPermalink }}">{{ i18n "allNews" }} →</a>{{ end }}</div>
+  <div class="grid grid-3">{{ range . }}{{ partial "card.html" . }}{{ end }}</div>
+</section>
+{{- end }}
+
+<section class="wrap block">
+  <div class="block-head"><h2>{{ i18n "selectedProjects" }}</h2>{{ with site.GetPage "/projects" }}<a href="{{ .RelPermalink }}">{{ i18n "allProjects" }} →</a>{{ end }}</div>
+  <div class="grid grid-3">{{ range first 6 $projects.ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div>
+</section>
+
+{{- with site.GetPage "/tools" }}
+<section class="wrap block">
+  <div class="block-head"><h2>{{ i18n "tools" }}</h2><a href="{{ .RelPermalink }}">{{ i18n "tools" }} →</a></div>
+  <div class="grid grid-3">{{ range .Pages.ByTitle }}{{ partial "card.html" . }}{{ end }}</div>
+</section>
+{{- end }}
+{{ end }}

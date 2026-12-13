@@ -1,0 +1,5 @@
+---
+title: Nouvelles
+aliases:
+- /nouvelles/
+---

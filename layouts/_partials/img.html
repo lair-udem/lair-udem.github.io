@@ -1,0 +1,37 @@
+{{- /*
+Responsive image. Params (dict):
+  res    image resource (required)
+  alt    alt text
+  sizes  sizes attribute (default 100vw)
+  widths slice of widths (default 480 900 1400 2000)
+  ratio  optional "WxH" crop ratio, e.g. "4x3"
+  class, eager (bool)
+*/ -}}
+{{- $r := .res -}}
+{{- $widths := .widths | default (slice 480 900 1400 2000) -}}
+{{- $set := slice -}}
+{{- $last := "" -}}
+{{- if in (slice "image/svg+xml" "image/gif") $r.MediaType.Type -}}
+<img src="{{ $r.RelPermalink }}" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }} loading="lazy">
+{{- else -}}
+{{- $ratio := .ratio -}}
+{{- range $w := $widths -}}
+  {{- if le $w $r.Width -}}
+    {{- $img := "" -}}
+    {{- if $ratio -}}
+      {{- $p := split $ratio "x" -}}
+      {{- $h := div (mul $w (int (index $p 1))) (int (index $p 0)) -}}
+      {{- $img = $r.Fill (printf "%dx%d webp" $w $h) -}}
+    {{- else -}}
+      {{- $img = $r.Resize (printf "%dx webp" $w) -}}
+    {{- end -}}
+    {{- $set = $set | append (printf "%s %dw" $img.RelPermalink $img.Width) -}}
+    {{- $last = $img -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $last -}}
+  {{- $last = $r.Resize (printf "%dx webp" $r.Width) -}}
+  {{- $set = slice (printf "%s %dw" $last.RelPermalink $last.Width) -}}
+{{- end -}}
+<img src="{{ $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }}{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}>
+{{- end -}}

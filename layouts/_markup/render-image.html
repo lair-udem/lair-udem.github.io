@@ -1,0 +1,10 @@
+{{- /* Images written in Markdown as ![alt](file.jpg "optional caption"): resized and lazy-loaded. */ -}}
+{{- $r := .Page.Resources.Get .Destination -}}
+{{- if $r -}}
+<figure>
+  {{ partial "img.html" (dict "res" $r "alt" .Text "widths" (slice 600 1000 1600) "sizes" "(max-width: 860px) 100vw, 820px") }}
+  {{- with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy">
+{{- end -}}

@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="wrap narrow">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
+  </header>
+  <div class="prose">{{ .Content }}</div>
+  {{ partial "videos.html" . }}
+  {{ if eq .Section "tools" }}{{ partial "related.html" . }}{{ end }}
+</article>
+{{ end }}

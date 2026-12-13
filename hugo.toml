@@ -1,0 +1,79 @@
+# LAIR website configuration. See docs/ for how content is organised.
+baseURL = "https://lair-udem.github.io/"
+title = "LAIR"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = true
+enableRobotsTXT = true
+timeZone = "America/Montreal"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  # true while the site is a test copy: tells search engines not to index it.
+  # Set to false when lair.umontreal.ca points here.
+  noindex = true
+  email = "lair@umontreal.ca"
+  linkedin = "https://www.linkedin.com/company/laboratory-for-architecture-informatics-and-robotics/"
+  instagram = "https://www.instagram.com/lair_udem/"
+  homeNews = 3   # news items shown on the home page
+
+[outputs]
+  home = ["html"]
+  section = ["html", "rss"]
+  page = ["html"]
+
+[pagination]
+  pagerSize = 10
+
+[permalinks.page]
+  projects = "/portfolio/:slug/"
+  news = "/news/:slug/"
+  team = "/team/:slug/"
+  tools = "/tools/:slug/"
+
+[languages]
+  [languages.en]
+    label = "English"
+    locale = "en"
+    weight = 1
+    [languages.en.params]
+      description = "LAIR, the Laboratory for Architecture, Informatics and Robotics, is a research unit at the School of Architecture, Faculty of Environmental Design, Université de Montréal."
+  [languages.fr]
+    label = "Français"
+    locale = "fr"
+    weight = 2
+    [languages.fr.params]
+      description = "Le LAIR, Laboratoire d'architecture, informatique et robotique, est une unité de recherche de l'École d'architecture, Faculté de l'aménagement, Université de Montréal."
+
+[menus]
+  [[menus.main]]
+    identifier = "news"
+    pageRef = "/news"
+    weight = 10
+  [[menus.main]]
+    identifier = "projects"
+    pageRef = "/projects"
+    weight = 20
+  [[menus.main]]
+    identifier = "tools"
+    pageRef = "/tools"
+    weight = 30
+  [[menus.main]]
+    identifier = "publications"
+    pageRef = "/publications"
+    weight = 40
+  [[menus.main]]
+    identifier = "team"
+    pageRef = "/team"
+    weight = 50
+  [[menus.main]]
+    identifier = "about"
+    pageRef = "/about"
+    weight = 60
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[imaging]
+  resampleFilter = "Lanczos"
+  [imaging.webp]
+    quality = 80

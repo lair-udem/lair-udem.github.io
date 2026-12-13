@@ -1,0 +1,5 @@
+---
+title: Projets
+aliases:
+- /projets/
+---

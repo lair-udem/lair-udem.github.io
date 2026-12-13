@@ -1,0 +1,27 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="page-head"><h1>{{ .Title }}</h1></header>
+  {{ with .Content }}<div class="prose lead">{{ . }}</div>{{ end }}
+  <div class="team">
+    {{- range where .Pages.ByWeight "Params.role" "!=" nil }}
+    {{- $hasPage := gt (len (strings.TrimSpace .RawContent)) 0 }}
+    <article class="member">
+      {{- if $hasPage }}<a href="{{ .RelPermalink }}">{{ end }}
+      {{- with .Resources.Get (.Params.photo | default "photo.jpg") }}
+      <div class="member-img">{{ partial "img.html" (dict "res" . "alt" "" "ratio" "1x1" "widths" (slice 300 600) "sizes" "(max-width: 700px) 50vw, 25vw") }}</div>
+      {{- end }}
+      <h3>{{ .Title }}</h3>
+      <p class="meta">{{ .Params.role }}</p>
+      {{- if $hasPage }}</a>{{ end }}
+    </article>
+    {{- end }}
+  </div>
+  {{- range where .Pages "Params.role" "==" nil }}
+  <section class="block">
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p>{{ .Summary | plainify | truncate 280 }}</p>
+    <p><a href="{{ .RelPermalink }}">{{ i18n "readMore" }} →</a></p>
+  </section>
+  {{- end }}
+</div>
+{{ end }}

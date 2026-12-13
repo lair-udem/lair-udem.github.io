@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><a href="{{ "about/" | relLangURL }}"><strong>LAIR</strong></a> {{ i18n "footerTagline" }}.</p>
+      <p class="muted">{{ i18n "footerUnit" }}</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></li>
+      <li><a href="{{ .Site.Params.linkedin }}" rel="noopener">LinkedIn</a></li>
+      <li><a href="{{ .Site.Params.instagram }}" rel="noopener">Instagram</a></li>
+      {{- with .Site.GetPage "/news" }}{{ with .OutputFormats.Get "rss" }}
+      <li><a href="{{ .RelPermalink }}">{{ i18n "rss" }}</a></li>
+      {{- end }}{{ end }}
+    </ul>
+  </div>
+  <div class="wrap muted small">© {{ now.Year }} LAIR · Université de Montréal</div>
+</footer>

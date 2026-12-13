@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="page-head"><h1>{{ .Title }}</h1></header>
+  {{ with .Content }}<div class="prose lead">{{ . }}</div>{{ end }}
+  {{- $cats := slice }}
+  {{- range .Pages }}{{ with .Params.category }}{{ $cats = $cats | append . }}{{ end }}{{ end }}
+  <div class="filters" role="group" aria-label="Filter">
+    <button class="is-active" data-filter="all" aria-pressed="true">{{ i18n "all" }}</button>
+    {{- range uniq (sort $cats) }}
+    <button data-filter="{{ . }}" aria-pressed="false">{{ i18n . }}</button>
+    {{- end }}
+  </div>
+  <div class="grid grid-3 filterable">{{ range .Pages.ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div>
+</div>
+{{ end }}
