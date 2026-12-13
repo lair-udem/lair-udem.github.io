@@ -1,0 +1,7 @@
+{{- /* Collapsible section: {{% details title="Title" %}} Markdown... {{% /details %}} */ -}}
+<details class="fold"{{ if .Get "open" }} open{{ end }}>
+  <summary>{{ .Get "title" }}</summary>
+  <div class="fold-body">
+{{ .Inner }}
+  </div>
+</details>

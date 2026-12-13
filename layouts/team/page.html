@@ -1,20 +1,20 @@
 {{ define "main" }}
-<article class="wrap narrow">
+<article class="wrap">
   {{- if .Params.role }}
-  <header class="person">
-    {{- with .Resources.Get (.Params.photo | default "photo.jpg") }}
-    <div class="member-img">{{ partial "img.html" (dict "res" . "alt" $.Title "ratio" "1x1" "widths" (slice 300 600) "sizes" "240px" "eager" true) }}</div>
-    {{- end }}
-    <div>
-      <p class="meta"><a href="{{ .Parent.RelPermalink }}">{{ i18n "team" }}</a></p>
+  <div class="person">
+    <aside class="person-side">
+      {{- with .Resources.Get (.Params.photo | default "photo.jpg") }}
+      <div class="member-img">{{ partial "img.html" (dict "res" . "alt" $.Title "ratio" "1x1" "widths" (slice 300 600 900) "sizes" "(max-width: 700px) 60vw, 33vw" "eager" true) }}</div>
+      {{- end }}
+      <p class="meta"><a href="{{ .Parent.RelPermalink }}">{{ i18n "team" }}</a> · {{ .Params.role }}</p>
       <h1>{{ .Title }}</h1>
-      <p class="subtitle">{{ .Params.role }}</p>
       {{ with .Params.email }}<p><a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
-    </div>
-  </header>
+    </aside>
+    <div class="prose">{{ .Content }}</div>
+  </div>
   {{- else }}
   <header class="page-head"><h1>{{ .Title }}</h1></header>
-  {{- end }}
   <div class="prose">{{ .Content }}</div>
+  {{- end }}
 </article>
 {{ end }}

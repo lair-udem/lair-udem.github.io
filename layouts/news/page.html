@@ -1,14 +1,14 @@
 {{ define "main" }}
-<article class="wrap narrow">
+<article class="wrap">
+  {{- with partial "cover.html" . }}
+  {{- if not (strings.Contains $.RawContent .Name) }}
+  <figure class="news-cover">{{ partial "img.html" (dict "res" . "alt" "" "widths" (slice 700 1200 1800 2400) "eager" true) }}</figure>
+  {{- end }}
+  {{- end }}
   <header class="page-head">
     <p class="meta"><a href="{{ .Parent.RelPermalink }}">{{ i18n "news" }}</a> · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
     <h1>{{ .Title }}</h1>
   </header>
-  {{- with partial "cover.html" . }}
-  {{- if not (strings.Contains $.RawContent .Name) }}
-  <figure class="news-cover">{{ partial "img.html" (dict "res" . "alt" "" "widths" (slice 700 1100 1600) "sizes" "(max-width: 860px) 100vw, 820px" "eager" true) }}</figure>
-  {{- end }}
-  {{- end }}
   <div class="prose">{{ .Content }}</div>
   {{ partial "videos.html" . }}
   {{- with .Params.projects }}

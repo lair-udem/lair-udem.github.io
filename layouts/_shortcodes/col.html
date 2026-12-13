@@ -1,0 +1,4 @@
+{{- $w := int (.Get "w" | default "6") -}}
+<div class="col" style="--w: {{ $w }}">
+{{ .Inner }}
+</div>

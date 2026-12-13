@@ -1,6 +1,6 @@
 ---
 title: NœudAL Pavilion
-subtitle: Pavillon de recherche annuel 2022
+subtitle: Annual research pavilion 2022
 date: '2022-11-07'
 slug: noeudal
 category: pavilion
@@ -14,6 +14,10 @@ aliases:
 - /portfolio/noeudal/
 ---
 
+{{< row >}}
+
+{{% col w="8" %}}
+
 **NœudAL** is the annual research pavilion produced by the computational design research studio ARC6801/2 H and the Laboratory for Architecture Informatics and Robotics (LAIR) at the University of Montreal, Faculty of Environmental Design, School of Architecture.
 
 In 2022, the research studio explored the construction of optimized architectural structures from constrained material kits as an important notion underpinning the environmental impact of buildings and the circular economy. The research pavilion produced by the master students with the help of the studio tutors/researchers is a custom structural network composed of wooden members and folded aluminium nodes.
@@ -25,6 +29,10 @@ The custom geometry of the pavilion is made possible by 148 aluminium nodes cons
 NodeAL was made possible by the generous support of AluQuebec
 
 Images by Kevin Larouche-Wilson and Andrei Nejur
+
+{{% /col %}}
+
+{{% col w="4" %}}
 
 **A few numbers for the NœudAL pavilion**\
 7.0 m length, 6.3 m width, 4.1 height\
@@ -51,3 +59,7 @@ Juliette Mezey\
 Sarah Murray\
 Lucas Ouellet\
 Mohamed Seddiki
+
+{{% /col %}}
+
+{{< /row >}}

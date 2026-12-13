@@ -16,6 +16,10 @@ aliases:
 - /portfolio/pavillon-cnidaria/
 ---
 
+{{< row >}}
+
+{{% col w="8" %}}
+
 **Cnidaria** est un pavillon de recherche développé dans l’atelier de recherche ARC 6801 H de l’École d’architecture à l’Université de Montréal en hiver 2024 et forme de deux parts une coquille abri/écran de projection et une assise.\
 La coquille est une double membrane avec une superficie de de 25 m² en feuille d’aluminium, produite avec une méthode innovante de construction pour les surfaces architecturales, courbées et de grande portée. La méthode se base sur le pliage manuel et l’assemblage par emboîtement. Son design, inspiré des anémones de mer et des coquilles acoustiques focalisant le son, provient d’une simulation de membrane à bulles de savon qui optimise l’utilisation des matériaux en répartissant uniformément les contraintes structurelles sur la surface.\
 La couche extérieure agit comme une membrane structurelle et esthétique, lui conférant une fonction d’abri et gérant les charges axiales. La couche intérieure, disposée de manière clairsemée, gère les contraintes de flexion et de cisaillement, avec un motif inspiré biologiquement qui éduque et rehausse l’esthétique. Cette approche combine des qualités esthétiques et légères avec l’intégrité structurelle grâce à une connexion innovante par emboîtement qui permet un assemblage facile sans accès inter-couche.\
@@ -25,6 +29,10 @@ Sur le plan numérique, Cnidaria utilise des algorithmes novateurs de pointe pou
 **Cnidaria** a été soutenu par l’École d’Architecture de l’Université de Montréal, le Fonds de recherche du Québec et le Conseil de recherches en sciences naturelles et en génie du Canada. Partenaire de fabrication numérique Industries B37
 
 Faites défiler la page pour voir d’autres images.
+
+{{% /col %}}
+
+{{% col w="4" %}}
 
 ![](cnilogo3sq.png)
 
@@ -47,3 +55,7 @@ Pierre-Luc Nadeau\
 Racha Olabi\
 Maude Pilarezyk\
 Frédéric Ste-Marie
+
+{{% /col %}}
+
+{{< /row >}}

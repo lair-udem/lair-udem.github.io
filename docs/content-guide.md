@@ -80,6 +80,46 @@ Gallery: put images in `gallery/`, named with a number prefix to control order: 
 To embed an interactive app or external page in the text: `{{< embed src="https://..." ratio="16/9" >}}`
 YouTube / Vimeo inside text: `{{< youtube ID >}}`, `{{< vimeo ID >}}`.
 
+### Layout inside the text
+
+Text runs across the page. Three tools reproduce the layouts of the old site; they work in every page type
+and adapt to phones and tablets automatically (columns stack, image grids go to two per row):
+
+**Side-by-side columns** (e.g. description + team credits). `w` is the width in twelfths; widths in a row add up to 12:
+
+```
+{{< row >}}
+{{% col w="8" %}}
+Main description...
+{{% /col %}}
+{{% col w="4" %}}
+![Project logo](logo.png)
+
+**Team**\
+Name One\
+Name Two
+{{% /col %}}
+{{< /row >}}
+```
+
+**Image grid**: a list made only of images shows as a grid (3 per row on desktop):
+
+```
+- ![Form finding](01-formfinding.png)
+- ![Curvature analysis](02-curvature.png)
+- ![Remeshing](03-remesh.png)
+```
+
+**Collapsible section** (used on the About page):
+
+```
+{{% details title="Thin sheet architectural structures" %}}
+Text...
+{{% /details %}}
+```
+
+Transparent PNG images (diagrams, logos) keep their transparency; save them as PNG, not JPEG.
+
 A new category (e.g. `installation`) works automatically; add its label to `i18n/en.yaml` and `i18n/fr.yaml`.
 To change which projects appear in the home slideshow, set or remove `featured: true` (in both languages).
 

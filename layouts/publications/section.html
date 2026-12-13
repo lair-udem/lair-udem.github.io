@@ -1,5 +1,5 @@
 {{ define "main" }}
-<div class="wrap narrow">
+<div class="wrap">
   <header class="page-head"><h1>{{ .Title }}</h1></header>
   {{ with .Content }}<div class="prose lead">{{ . }}</div>{{ end }}
   <input class="pub-filter" type="search" placeholder="{{ i18n "searchPublications" }}" aria-label="{{ i18n "searchPublications" }}">

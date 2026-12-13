@@ -30,6 +30,10 @@ front matter fields, images and translations. Follow it exactly so the site stay
   (link to them instead).
 - Write plainly. Titles in sentence case. French uses proper accents and typographic apostrophes (’).
 - Dates are `YYYY-MM-DD`.
+- For side-by-side layouts use the `row` / `col` shortcodes, for image grids a list of images, as described
+  in the content guide. Never paste raw HTML from other sites (it can break the layout on phones).
+- After a change, check the page at phone width (about 375 px) as well as desktop: nothing may overflow
+  sideways and text must stay readable.
 
 ## Commands
 

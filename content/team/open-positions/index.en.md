@@ -1,11 +1,12 @@
 ---
 title: Open positions
+summary: "LAIR is seeking one distinguished international PhD candidate for nomination to the Canada Impact+ Research Training Award ($40,000/year for 3 years)."
 cover: cover.jpg
 aliases:
 - /team/open-positions/
 ---
 
-### PhD Position Available – Canada Impact+ Award
+{{% details title="PhD Position Available – Canada Impact+ Award" %}}
 
 ## **PhD Position – Canada Impact+ Award ($40,000/year × 3 years)**
 
@@ -50,7 +51,8 @@ Selected candidates will be contacted by February 6 to co-develop the nomination
 **Start date:** September 2026 or January 2027\
 **Questions?** [lair@umontreal.ca](mailto:lair@umontreal.ca)
 
-### Spontaneous application
+{{% /details %}}
+{{% details title="Spontaneous application" %}}
 
 **Join Our Team at the Laboratory for Architecture, Informatics, and Robotics (LAIR)!**
 
@@ -81,3 +83,5 @@ We are continuously seeking talented and motivated individuals to join our innov
 **How to Apply:** Submit your application to lair[at]umontreal.ca. Please note that only selected applications will receive a response.
 
 We welcome diverse applicants and provide equal consideration without regard to race, color, religion, gender, gender identity, sexual orientation, national origin, disability, age, or veteran status.
+
+{{% /details %}}

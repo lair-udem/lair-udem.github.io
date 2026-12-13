@@ -14,6 +14,10 @@ aliases:
 - /portfolio/pavillon-noeudal/
 ---
 
+{{< row >}}
+
+{{% col w="8" %}}
+
 **NoeudAL** est le pavillon de recherche annuel produit par l’atelier de recherche en design computationnel en architecture ARC6801/2 H et le Laboratoire en architecture, informatique et robotique (LAIR) de l’Université de Montréal, Faculté de l’aménagement, École d’architecture.
 
 En 2022, l’atelier de recherche a exploré les notions liées à la construction de structures architecturales optimisées à partir de trousses de matériaux limités, une notion importante soutenant la réduction de l’impact environnemental des bâtiments et l’économie circulaire.\
@@ -28,6 +32,10 @@ NoeudAL a été rendu possible grâce au soutien généreux d’AluQuébec.
 Images par Kevin Larouche-Wilson et Andrei Nejur
 
 Faites défiler vers le bas pour plus d’images
+
+{{% /col %}}
+
+{{% col w="4" %}}
 
 **Le pavillon NoeudAL en quelques chiffres**\
 7.0 m longueur, 6.3 m largeur, 4.1 m hauteur\
@@ -54,3 +62,7 @@ Juliette Mezey\
 Sarah Murray\
 Lucas Ouellet\
 Mohamed Seddiki
+
+{{% /col %}}
+
+{{< /row >}}

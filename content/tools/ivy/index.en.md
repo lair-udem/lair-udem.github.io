@@ -5,6 +5,10 @@ aliases:
 - /tools/ivy/
 ---
 
+{{< row >}}
+
+{{% col w="8" %}}
+
 **Ivy** is add-on for the popular visual scripting platform Grasshopper inside the Rhino3d CAD platform. Ivy is a mesh exploration, partition and unfolding tool designed for fast and cheap 3d prototyping and production of meshes from sheet material. The tool uses notions and algorithms from Graph Theory and applies them towards hierarchical mesh decomposition.
 
 In Ivy, the general mesh graph concepts observed in CG research are translated into a set of data objects with informational and visual meaning. The main object (or data container is the MeshGraph) MGraph. It holds simultaneously the representation of the mesh and of the underlying graph.
@@ -17,7 +21,7 @@ The majority of algorithms that power the different Ivy segmentations are tree m
 
 What are the benefits of tree-making as a special case of mesh segmentation ? 1.From this state any further cuts segment the mesh. 2.Any part (segment – or even the whole object ) can be unfolded flat through a series of face rotations and through further segmentation. The image below shows the initial mesh graph (left), the graph with weight applied based on the dihedral angle between the faces (center), and the tree graph resulted after large weight edges were removed. In the last image the graph edge thickness denote the distance from the tree graph ends (the graph leafs).
 
-![](ivy_tree.png)
+![](ivy_tree.jpg)
 
 See below for several videos with Ivy in action.
 
@@ -25,6 +29,11 @@ See below for several videos with Ivy in action.
 {{< vimeo 190351714 >}}
 {{< vimeo 178144320 >}}
 {{< vimeo 185162641 >}}
+
+{{% /col %}}
+
+{{% col w="4" %}}
+
 ![](logoivylarge.png)
 
 Author: [Andrei Nejur](/en/team-2/director/)
@@ -38,3 +47,7 @@ Date of first version: March 2016
 [Examples](https://research.n2arh.ro/ivy/examples)
 
 [Video tutorials](https://research.n2arh.ro/ivy/video-tutorials)
+
+{{% /col %}}
+
+{{< /row >}}

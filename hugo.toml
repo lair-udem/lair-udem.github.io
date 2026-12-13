@@ -72,6 +72,8 @@ disableKinds = ["taxonomy", "term"]
 
 [markup.goldmark.renderer]
   unsafe = true
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
 
 [imaging]
   resampleFilter = "Lanczos"

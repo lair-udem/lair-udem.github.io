@@ -8,6 +8,7 @@
   toggle && toggle.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', open);
+    document.body.classList.toggle('menu-open', open);
   });
 
   // Hero carousel

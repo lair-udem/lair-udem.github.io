@@ -10,6 +10,6 @@ aliases:
 
 UdeMNouvelles, the news service of the University of Montreal, presents an article on the NœudAL pavilion. You can find the article by following the [link](https://nouvelles.umontreal.ca/article/2022/10/26/construire-des-structures-complexes-avec-du-bois-recupere/).
 
-![](image.png)
+![](image.jpg)
 
 <https://nouvelles.umontreal.ca/article/2022/10/26/construire-des-structures-complexes-avec-du-bois-recupere/>

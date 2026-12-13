@@ -12,6 +12,10 @@ aliases:
 - /portfolio/f8ld/
 ---
 
+{{< row >}}
+
+{{% col w="8" %}}
+
 **F8ld** is a novel parametric approach for the construction of PPE, a face mask inspired from takeaway food packaging and kirigami techniques. The technique requires only foldable planar material with no gluing or binding of any kind. The design is customizable to the user’s face using an augmented reality application and automatic processing via a script in the Grasshopper environment. Using the proposed workflow, a personal mask can be constructed from paper printed on an ink-jet printer. This makes it one of the most affordable and fast techniques for artisanal PPE existent now.
 
 **The design** is based on the polyhedral shape of an octagonal truncated pyramid. The apex of the pyramid is placed about 4 cm away from of the tip of the nose and its base points are resting on the face itself. The positioning of the control points of the truncated pyramid can be visualized in the figure below. The mask is in fact a hollowed-out model of the truncated pyramid where the large base is missing to allow for the protruding parts of the face to fit inside the polyhedral volume.
@@ -31,6 +35,10 @@ One important, albeit optional feature of the design is the possibility to inclu
 
 Scroll down for a series of videos showing the use of the proposed workflow.
 
+{{% /col %}}
+
+{{% col w="4" %}}
+
 **Authors:**
 
 Andrei Nejur
@@ -40,3 +48,7 @@ Szende Szentesi Nejur
 **Project repository**
 
 [GitHub Link](https://github.com/andrei-nejur/f8ld)
+
+{{% /col %}}
+
+{{< /row >}}

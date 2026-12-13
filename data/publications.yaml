@@ -48,8 +48,9 @@
     of Patrimonial Buildings
   authors: Szentesi-Nejur Szende, Nejur Andrei, De Luca Francesco, Madelat, Payam
   year: 2023
+  venue: eCAADe 2023
   doi: 10.52842/conf.ecaade.2023.2.105
-  pdf: https://papers.cumincad.org/data/works/att/ecaade2023_326.pdf
+  pdf: https://papers.cumincad.org/data/works/att/ecaade2023_389.pdf
   image: publications/002_kmeans_1600.jpg
   abstract: |-
     The re-use of existing buildings is gaining importance worldwide in the context of the carbon reduction efforts. In the case of Québec City there is a large number of heritage buildings that are currently unused. There are ongoing projects to breathe new life in these buildings, mainly by converting them in residential units. At the same time there is a growing preoccupation in Québec province towards energy efficiency and proper daylighting in both new and existing buildings. This is reflected in the emergence of new regulations concerning new buildings. In relation to existing buildings there are no regulations, but optimal daylight is a desired feature that can contribute significantly to the quality and attractiveness of newly designed spaces in the existing premises. In the case of heritage buildings, the additional conceptual challenge is to create properly daylit spaces while maintaining the character defining elements of the building, including facades and openings. Therefore, a digital workflow was developed to be integrated in the earliest schematic phase of design to ensure an equitable distribution of existing daylight in the newly created spatial units of heritage buildings. The method is based on an adapted constrained K-means clustering algorithm that works on daylight simulation data.
@@ -58,6 +59,7 @@
 - title: Heteromorph, Temporary shelters made of reclaimed heterogeneous materials
   authors: Gaudreault Grégoire, Nejur Andrei
   year: 2023
+  venue: eCAADe 2023
   doi: 10.52842/conf.ecaade.2023.2.059
   pdf: https://papers.cumincad.org/data/works/att/ecaade2023_326.pdf
   image: publications/heteromorph.jpg
@@ -79,7 +81,6 @@
   authors: Nejur, Andrei
   year: 2023
   venue: Engineering Proceedings
-  pdf: http://papers.cumincad.org/data/works/att/caadria2021_341.pdf
   image: publications/final-prototypes-afine-noeudal.jpg
   abstract: |-
     The environmental impact of the construction industry (CI) is no longer a matter of debate. On the other hand, society is in a constant race to build bigger and more audaciously. To mitigate these competing directions CI is turning to geometry and computation to reduce new material consumption and to improve the structural properties of buildings. Aluminum with its remarkable weight to stiffness ratio and its natural anticorrosive properties is at the forefront of this endeavor. For structural applications aluminum is mainly used in its extruded form while the rolled (sheet) material is preferred for architectural finishings and non-structural applications due to its low stiffness. However, with the advent of computational design and ubiquitous 2d CNC cutting, sheet metal can be used for bespoke architectural applications that combine aesthetic, structural, and environmental innovations. This paper will present two research projects developed in an academic setting at University of Montreal’s School of Architecture that use low thickness aluminum sheet to build bespoke architectural structures. The first project highlights an innovative use of surface discretization and assembly tabs to induce stiffness in large scale doubly curved architectural surfaces and thus produce complex, free-standing aluminum surfaces with no sup-port structure. The second project introduces a new folded low-tech, ultralight aluminum node (300-400 gr) that is used to produce complex reticular wooden structures with nonstandard angles, using reclaimed 2×4 wooden studs. Both projects culminated with full scale research de-monstrators, architectural pavilions exhibited on the university campus in 2021 and 2022.
@@ -98,7 +99,7 @@
   authors: Nejur, Andrei and Balaban, Thomas
   year: 2022
   venue: 'Co-creating the Future: Inclusion in and through Design (eCAADe 2022)'
-  pdf: http://papers.cumincad.org/data/works/att/caadria2021_341.pdf
+  pdf: https://papers.cumincad.org/data/works/att/ecaade2022_52.pdf
   image: publications/soapformstripes-e1669744801379.jpg
   related:
   - afinne
@@ -109,9 +110,8 @@
 - title: WoodN – In search of a constructive system for a sustainable temporary architecture
   authors: Caroline St-Hilaire and Andrei Nejur
   year: 2022
-  venue: 'Co-creating the Future: Inclusion in and through Design – Proceedings of the 40th Conference
-    on Education and Research in Computer Aided Architectural Design in Europe (eCAADe 2022)'
-  pdf: http://papers.cumincad.org/data/works/att/ecaade2021_197.pdf
+  venue: 'eCAADe 2022: Co-creating the Future'
+  pdf: https://papers.cumincad.org/data/works/att/ecaade2022_118.pdf
   image: publications/woodn.jpg
   abstract: |-
     Sustainable temporary architecture seems like a dichotomy but should be a major concern for the construction industry. Now aware of its impact, architecture must contribute to a more sustainable management of resources and despite their short time frame, ephemeral structures should be no exception to the rule. This work aims to develop a simpler and more accessible computational workflow based on the particle system tool Kangaroo inside Grasshopper to match design intent with available material stock. The proposed research examines the potential of combining raw or reused materials, such as wood and plastic, with easily accessible architectural technologies and tools to generate temporary and sustainable constructions. The workflow allows for many design variations using only simple and intuitive tools in both its digital and physical stages and aims to support the simple development non-standard, responsible temporary architecture that fully implements the principles of a circular economy.
@@ -134,8 +134,9 @@
 - title: The F8LD mask – Parametrized on-body design for personal protection
   authors: Nejur, Andrei and Szentesi-Nejur, Szende
   year: 2021
+  venue: CAADRIA 2021
   doi: 10.52842/conf.caadria.2021.1.503
-  pdf: http://papers.cumincad.org/data/works/att/ecaade2022_52.pdf
+  pdf: https://papers.cumincad.org/data/works/att/caadria2021_341.pdf
   image: publications/figure1-large.png
   related:
   - f8ld
@@ -147,6 +148,7 @@
     study in Montreal
   authors: Szentesi-Nejur, Szende, De Luca, Francesco and Nejur, Andrei
   year: 2021
+  venue: eCAADe 2021
   doi: 10.52842/conf.ecaade.2021.2.105
   pdf: http://papers.cumincad.org/data/works/att/ecaade2021_197.pdf
   image: publications/solar_performance_ws_paper.jpg
@@ -190,7 +192,6 @@
   authors: Mohammad Bolhassani, Ali Tabatabai Ghomi, Andrei Nejur, Masoud Akbarzadeh
   year: 2018
   venue: Proceedings of IASS Annual Symposia
-  pdf: http://papers.cumincad.org/data/works/att/acadia17_446.pdf
   image: publications/load_test.jpg
   abstract: |-
     Although geometry-based structural design methods like 3D Graphic Statics (3DGS) allow for exploring a variety of spatial funicular geometry and their force equilibria. However, the material properties are not involved in the geometric form finding and there is no experimental data on the actual mechanical behavior of such systems. This paper will explore the structural performance of a funicular polyhedral geometry using experimental testing. The geometry of the physical prototype for the presented study is designed using 3DGS method. The specimen is constructed as a cast-in-place concrete structure, and the geometry of the sample is comparable to the standard concrete cylindrical test. High-performance, self-consolidating concrete is used for casting. Experimental results validated the 3DGS force distribution in the structure and showed that the magnitude of internal force in the members of the sample can be accurately predicted by 3DGS as long as the ultimate strength of the specimen is known.
@@ -211,6 +212,7 @@
     in generative architectural design'
   authors: Nejur, Andrei and Steinfeld, Kyle
   year: 2017
+  venue: ACADIA 2017
   doi: 10.52842/conf.acadia.2017.446
   pdf: http://papers.cumincad.org/data/works/att/acadia17_446.pdf
   image: publications/stripsivy.jpg

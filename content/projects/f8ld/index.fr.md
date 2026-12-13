@@ -12,6 +12,10 @@ aliases:
 - /portfolio/f8ldfr/
 ---
 
+{{< row >}}
+
+{{% col w="8" %}}
+
 **F8ld** est une nouvelle approche paramétrique pour la construction d’EPI, un masque facial inspiré des emballages de nourriture à emporter et des techniques de kirigami. La technique ne nécessite que des matériaux planaires pliables, sans collage ni liaison d’aucune sorte. Le design est personnalisable au visage de l’utilisateur à l’aide d’une application de réalité augmentée et d’un traitement automatique via un script dans l’environnement Grasshopper. Grâce au flux de travail proposé, un masque personnel peut être construit à partir de papier imprimé sur une imprimante à jet d’encre. Cela en fait l’une des techniques les plus abordables et les plus rapides pour les EPI artisanaux existant actuellement.
 
 La conception est basée sur la forme polyédrique d’une pyramide octogonale tronquée. Le sommet de la pyramide est placé à environ 4 cm de l’extrémité du nez et ses points de base reposent sur le visage lui-même. Le positionnement des points de contrôle de la pyramide tronquée peut être visualisé dans la figure ci-dessous. Le masque est en fait un modèle évidé de la pyramide tronquée où la grande base est absente pour permettre aux parties saillantes du visage de s’insérer dans le volume polyédrique.
@@ -31,6 +35,10 @@ Une caractéristique importante, bien qu’optionnelle, de cette conception est 
 
 Faites défiler vers le bas pour une série de vidéos montrant l’utilisation du flux de travail proposé.
 
+{{% /col %}}
+
+{{% col w="4" %}}
+
 **Auteurs:**
 
 Andrei Nejur
@@ -40,3 +48,7 @@ Szende Szentesi Nejur
 **Dépôt du projet**
 
 [Lien GitHub](https://github.com/andrei-nejur/f8ld)
+
+{{% /col %}}
+
+{{< /row >}}

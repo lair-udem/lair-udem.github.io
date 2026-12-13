@@ -1,28 +1,25 @@
 {{ define "main" }}
 <article class="project">
   {{- with partial "cover.html" . }}
-  <div class="cover">{{ partial "img.html" (dict "res" . "alt" $.Title "widths" (slice 800 1400 2000 2600) "eager" true) }}</div>
+  <div class="cover">{{ partial "img.html" (dict "res" . "alt" $.Title "ratio" "3x1" "widths" (slice 800 1400 2000 2800) "eager" true) }}</div>
   {{- end }}
-  <div class="wrap narrow">
+  <div class="wrap">
     <header class="page-head">
       <h1>{{ .Title }}</h1>
       {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
       <p class="meta">{{ with .Params.category }}{{ i18n . }} · {{ end }}{{ .Date.Year }}</p>
     </header>
     <div class="prose">{{ .Content }}</div>
+    {{- with .Params.videos }}{{ partial "videos.html" $ }}{{ end }}
   </div>
-
-  {{- with .Params.videos }}
-  <div class="wrap">{{ partial "videos.html" $ }}</div>
-  {{- end }}
 
   {{- $gallery := .Resources.Match "gallery/*" }}
   {{- with $gallery }}
   <section class="wrap gallery" aria-label="{{ i18n "gallery" }}">
     {{- range . }}
     {{- $big := .Resize "2000x webp" }}
-    <a href="{{ $big.RelPermalink }}" class="gallery-item" data-w="{{ $big.Width }}" data-h="{{ $big.Height }}">
-      {{ partial "img.html" (dict "res" . "alt" "" "widths" (slice 400 700 1000) "sizes" "(max-width: 700px) 100vw, 33vw") }}
+    <a href="{{ $big.RelPermalink }}" class="gallery-item">
+      {{ partial "img.html" (dict "res" . "alt" "" "widths" (slice 400 700 1000) "sizes" "(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw") }}
     </a>
     {{- end }}
   </section>

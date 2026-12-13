@@ -1,11 +1,12 @@
 ---
 title: Postes ouverts
+summary: "Le LAIR est à la recherche d’un candidat au doctorat international exceptionnel pour une nomination à la Bourse de formation en recherche Impact+ Canada (40 000 $ par an pour 3 ans)."
 cover: cover.jpg
 aliases:
 - /equipe/postes-ouverts/
 ---
 
-### Poste de doctorat – Bourse Impact+ Canada (40 000 $/an × 3 ans)
+{{% details title="Poste de doctorat – Bourse Impact+ Canada (40 000 $/an × 3 ans)" %}}
 
 ## **Poste de doctorat – Bourse Impact+ Canada (40 000 $/an × 3 ans)**
 
@@ -52,7 +53,8 @@ Les candidats sélectionnés seront contactés d’ici le 6 février pour co-dé
 
 ---
 
-### Candidature spontanée
+{{% /details %}}
+{{% details title="Candidature spontanée" %}}
 
 **Rejoignez notre équipe au Laboratoire d’Architecture, Informatique et Robotique (LAIR) !**
 
@@ -83,3 +85,5 @@ Nous sommes constamment à la recherche de personnes talentueuses et motivées p
 **Comment postuler :** Soumettez votre candidature à lair[à]umontreal.ca. Veuillez noter que seules les candidatures sélectionnées recevront une réponse.
 
 Nous accueillons des candidats diversifiés et offrons une considération égale sans distinction de race, couleur, religion, sexe, identité de genre, orientation sexuelle, origine nationale, handicap, âge ou statut de vétéran.
+
+{{% /details %}}

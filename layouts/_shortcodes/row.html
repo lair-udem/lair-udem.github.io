@@ -1,0 +1,7 @@
+{{- /* Side-by-side columns. Usage:
+{{< row >}}
+{{% col w="8" %}} Markdown... {{% /col %}}
+{{% col w="4" %}} Markdown... {{% /col %}}
+{{< /row >}}
+w = width in twelfths (12 = full width). Columns stack on phones. */ -}}
+<div class="row">{{ .Inner }}</div>
