@@ -3,21 +3,28 @@
 {{- $featured := (where $projects "Params.featured" true).ByWeight }}
 {{- with $featured }}
 <section class="hero" aria-roledescription="carousel" aria-label="{{ i18n "projects" }}">
+  <div class="hero-frame">
   {{- range $i, $p := . }}
+  {{- $img := partial "cover.html" . }}
+  {{- with .Params.hero }}{{ with $p.Resources.Get . }}{{ $img = . }}{{ end }}{{ end }}
   <a class="slide{{ if eq $i 0 }} is-active{{ end }}" href="{{ .RelPermalink }}" aria-hidden="{{ if eq $i 0 }}false{{ else }}true{{ end }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>
-    {{- with partial "cover.html" . }}
-    {{ partial "img.html" (dict "res" . "alt" "" "ratio" "16x9" "widths" (slice 800 1400 2000 2600) "eager" (eq $i 0)) }}
+    {{- with $img }}
+    <div class="slide-img">{{ partial "img.html" (dict "res" . "alt" "" "ratio" "16x9" "widths" (slice 960 1440 1920 2600) "sizes" "(max-width: 1340px) 100vw, 1280px" "eager" true "priority" (eq $i 0)) }}</div>
     {{- end }}
+    {{- with .Params.heroLogo }}{{ with $p.Resources.Get . }}
+    <img class="slide-logo" src="{{ (.Resize "480x webp").RelPermalink }}" alt="" width="480" height="480" loading="eager">
+    {{- end }}{{ end }}
     <div class="slide-caption">
       <h2>{{ .Title }}</h2>
-      {{ with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
+      {{ with or .Params.heroSubtitle .Params.subtitle }}<p>{{ . }}</p>{{ end }}
     </div>
   </a>
   {{- end }}
+  </div>
   {{- if gt (len .) 1 }}
-  <div class="hero-dots" role="tablist">
+  <div class="hero-dots" role="tablist" aria-label="{{ i18n "projects" }}">
     {{- range $i, $p := . }}
-    <button role="tab" aria-label="{{ .Title }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"></button>
+    <button role="tab" aria-label="{{ .Title }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"><span></span></button>
     {{- end }}
   </div>
   {{- end }}
@@ -26,7 +33,7 @@
 
 <section class="wrap intro">
   <h1>{{ .Title }}</h1>
-  {{ .Content }}
+  <div class="intro-text">{{ .Content }}</div>
 </section>
 
 {{- $news := first .Site.Params.homeNews (where .Site.RegularPages "Section" "news").ByDate.Reverse }}

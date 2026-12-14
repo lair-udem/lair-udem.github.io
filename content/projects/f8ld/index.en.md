@@ -3,6 +3,7 @@ title: The F8ld mask
 date: '2022-11-23'
 slug: f8ld
 category: object
+thumb: thumb.png
 cover: cover.png
 videos:
 - vimeo:406976877

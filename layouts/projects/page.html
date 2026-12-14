@@ -1,7 +1,7 @@
 {{ define "main" }}
 <article class="project">
-  {{- with partial "cover.html" . }}
-  <div class="cover">{{ partial "img.html" (dict "res" . "alt" $.Title "ratio" "3x1" "widths" (slice 800 1400 2000 2800) "eager" true) }}</div>
+  {{- with and (not .Params.hideCover) (partial "cover.html" .) }}
+  <div class="cover">{{ partial "img.html" (dict "res" . "alt" $.Title "widths" (slice 800 1400 2000 2800) "eager" true) }}</div>
   {{- end }}
   <div class="wrap">
     <header class="page-head">

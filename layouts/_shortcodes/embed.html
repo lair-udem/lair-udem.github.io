@@ -1,4 +1,5 @@
-{{- /* Embed an external page (interactive app, etc.): {{< embed src="https://..." ratio="16/9" >}} */ -}}
-<div class="embed" style="aspect-ratio: {{ .Get "ratio" | default "16/9" }}">
-  <iframe src="{{ .Get "src" }}" loading="lazy" title="{{ .Get "title" | default "Embedded content" }}" allowfullscreen></iframe>
-</div>
+{{- /* Embed an external page (interactive app, etc.) at full content width:
+     {{< embed src="https://..." ratio="16/9" title="..." >}} */ -}}
+{{- $p := split (.Get "ratio" | default "16/9") "/" -}}
+{{- $ratio := printf "%d / %d" (int (index $p 0)) (int (index $p 1)) -}}
+<div class="embed" style="{{ printf "aspect-ratio: %s" $ratio | safeCSS }}"><iframe src="{{ .Get "src" }}" loading="lazy" title="{{ .Get "title" | default .Page.Title }}" allow="fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div>

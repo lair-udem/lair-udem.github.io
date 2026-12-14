@@ -3,6 +3,7 @@ title: Couvre visage F8ld
 date: '2022-11-23'
 slug: f8ldfr
 category: object
+thumb: thumb.png
 cover: cover.png
 videos:
 - vimeo:406976877

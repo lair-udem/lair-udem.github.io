@@ -6,6 +6,9 @@ slug: noeudal
 category: pavilion
 featured: true
 weight: 3
+hero: hero.jpg
+heroSubtitle: Research prototype 2022
+thumb: thumb.jpg
 cover: cover.jpg
 videos:
 - youtube:qgETsadcTOA

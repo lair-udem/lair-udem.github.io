@@ -6,6 +6,9 @@ slug: pavilion-dualr
 category: pavilion
 featured: true
 weight: 1
+hero: hero.jpg
+heroSubtitle: Prototype de recherche 2025
+thumb: thumb.jpg
 cover: cover.jpg
 videos:
 - youtube:jafpCYfnWw0

@@ -6,6 +6,9 @@ slug: pavillon-noeudal
 category: pavilion
 featured: true
 weight: 3
+hero: hero.jpg
+heroSubtitle: Prototype de recherche 2022
+thumb: thumb.jpg
 cover: cover.jpg
 videos:
 - youtube:qgETsadcTOA

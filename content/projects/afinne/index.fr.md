@@ -6,6 +6,9 @@ slug: pavillon-affine
 category: pavilion
 featured: true
 weight: 4
+hero: hero.jpg
+heroSubtitle: Pavillon de recherche 2021
+thumb: thumb.jpg
 cover: cover.jpg
 aliases:
 - /portfolio/pavillon-affine/

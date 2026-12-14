@@ -5,7 +5,8 @@ Responsive image. Params (dict):
   sizes  sizes attribute (default 100vw)
   widths slice of widths (default 480 900 1400 2000)
   ratio  optional "WxH" crop ratio, e.g. "4x3"
-  class, eager (bool)
+  class, eager (bool: load at once), priority (default true with eager: fetch first)
+  Never upscales: widths larger than the source (or crops taller than it) are skipped.
 */ -}}
 {{- $r := .res -}}
 {{- $widths := .widths | default (slice 480 900 1400 2000) -}}
@@ -16,11 +17,11 @@ Responsive image. Params (dict):
 {{- else -}}
 {{- $ratio := .ratio -}}
 {{- range $w := $widths -}}
-  {{- if le $w $r.Width -}}
+  {{- $h := 0 -}}
+  {{- if $ratio -}}{{- $p := split $ratio "x" -}}{{- $h = div (mul $w (int (index $p 1))) (int (index $p 0)) -}}{{- end -}}
+  {{- if and (le $w $r.Width) (le $h $r.Height) -}}
     {{- $img := "" -}}
     {{- if $ratio -}}
-      {{- $p := split $ratio "x" -}}
-      {{- $h := div (mul $w (int (index $p 1))) (int (index $p 0)) -}}
       {{- $img = $r.Fill (printf "%dx%d webp" $w $h) -}}
     {{- else -}}
       {{- $img = $r.Resize (printf "%dx webp" $w) -}}
@@ -30,8 +31,15 @@ Responsive image. Params (dict):
   {{- end -}}
 {{- end -}}
 {{- if not $last -}}
-  {{- $last = $r.Resize (printf "%dx webp" $r.Width) -}}
+  {{- if $ratio -}}
+    {{- $p := split $ratio "x" -}}
+    {{- $cw := $r.Width -}}{{- $ch := div (mul $cw (int (index $p 1))) (int (index $p 0)) -}}
+    {{- if gt $ch $r.Height -}}{{- $ch = $r.Height -}}{{- $cw = div (mul $ch (int (index $p 0))) (int (index $p 1)) -}}{{- end -}}
+    {{- $last = $r.Fill (printf "%dx%d webp" $cw $ch) -}}
+  {{- else -}}
+    {{- $last = $r.Resize (printf "%dx webp" $r.Width) -}}
+  {{- end -}}
   {{- $set = slice (printf "%s %dw" $last.RelPermalink $last.Width) -}}
 {{- end -}}
-<img src="{{ $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }}{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}>
+<img src="{{ $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }}{{ if .eager }}{{ if ne .priority false }} fetchpriority="high"{{ end }}{{ else }} loading="lazy" decoding="async"{{ end }}>
 {{- end -}}

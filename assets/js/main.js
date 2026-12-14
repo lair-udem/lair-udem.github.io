@@ -11,14 +11,25 @@
     document.body.classList.toggle('menu-open', open);
   });
 
-  // Hero carousel
+  // Hero slideshow: slow dissolve (the outgoing slide stays under the incoming one until it has
+  // faded in), progress bars, pauses while hovered or focused.
   const hero = document.querySelector('.hero');
   if (hero) {
     const slides = [...hero.querySelectorAll('.slide')];
     const dots = [...hero.querySelectorAll('.hero-dots button')];
-    let i = 0, timer;
+    const T = 7000, FADE = 1800;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    hero.style.setProperty('--slide-time', T + 'ms');
+    let i = 0, timer, left = T, since = 0, paused = false;
+    const tick = () => { clearTimeout(timer); since = Date.now(); timer = setTimeout(() => show(i + 1), left); };
+    const restartBar = () => { hero.classList.remove('is-playing'); void hero.offsetWidth; hero.classList.add('is-playing'); };
     const show = (n) => {
+      const prev = slides[i];
       i = (n + slides.length) % slides.length;
+      if (prev !== slides[i]) {
+        prev.classList.add('is-leaving');
+        setTimeout(() => prev.classList.remove('is-leaving'), FADE);
+      }
       slides.forEach((s, k) => {
         const on = k === i;
         s.classList.toggle('is-active', on);
@@ -26,15 +37,18 @@
         on ? s.removeAttribute('tabindex') : s.setAttribute('tabindex', '-1');
       });
       dots.forEach((d, k) => d.setAttribute('aria-selected', k === i));
+      left = T;
+      if (!reduce && slides.length > 1) { restartBar(); if (!paused) tick(); }
     };
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const start = () => { if (!reduce && slides.length > 1) timer = setInterval(() => show(i + 1), 6000); };
-    const stop = () => clearInterval(timer);
-    dots.forEach((d, k) => d.addEventListener('click', () => { stop(); show(k); start(); }));
-    hero.addEventListener('mouseenter', stop);
-    hero.addEventListener('mouseleave', start);
-    hero.addEventListener('focusin', stop);
-    start();
+    const pause = () => { if (paused) return; paused = true; clearTimeout(timer); left = Math.max(400, left - (Date.now() - since)); hero.classList.add('is-paused'); };
+    const resume = () => { if (!paused) return; paused = false; hero.classList.remove('is-paused'); if (!reduce && slides.length > 1) tick(); };
+    dots.forEach((d, k) => d.addEventListener('click', () => show(k)));
+    hero.addEventListener('mouseenter', pause);
+    hero.addEventListener('mouseleave', resume);
+    hero.addEventListener('focusin', pause);
+    hero.addEventListener('focusout', (e) => { if (!hero.contains(e.relatedTarget)) resume(); });
+    document.addEventListener('visibilitychange', () => document.hidden ? pause() : resume());
+    if (!reduce && slides.length > 1) { restartBar(); tick(); }
   }
 
   // Project filters

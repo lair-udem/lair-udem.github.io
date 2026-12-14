@@ -6,6 +6,9 @@ slug: afinne
 category: pavilion
 featured: true
 weight: 4
+hero: hero.jpg
+heroSubtitle: Research pavilion 2021
+thumb: thumb.jpg
 cover: cover.jpg
 aliases:
 - /portfolio/afinne/

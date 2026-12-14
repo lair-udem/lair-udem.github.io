@@ -6,6 +6,10 @@ slug: cnidaria-pavilion
 category: pavilion
 featured: true
 weight: 2
+hero: hero.jpg
+heroSubtitle: Research demonstrator 2024
+heroLogo: hero-logo.png
+thumb: thumb.jpg
 cover: cover.jpg
 videos:
 - youtube:JzbzCUHnEYs

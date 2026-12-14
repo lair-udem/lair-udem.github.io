@@ -3,6 +3,8 @@ title: Orthose A1
 date: '2025-06-07'
 slug: orthose-a1
 category: object
+thumb: thumb.jpg
+hideCover: true
 cover: cover.jpg
 aliases:
 - /portfolio/orthose-a1/
