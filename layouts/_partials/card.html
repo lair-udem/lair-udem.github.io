@@ -2,7 +2,7 @@
 {{- $logo := eq .Section "tools" }}
 {{- $img := partial "cover.html" . }}
 {{- with .Params.thumb }}{{ with $.Resources.Get . }}{{ $img = . }}{{ end }}{{ end }}
-{{- $ratio := cond $logo "" (cond (eq .Section "projects") "6x5" "4x3") }}
+{{- $ratio := cond $logo "" (cond (eq .Section "projects") "6x5" "") }}
 <article class="card card-{{ .Section }}{{ if $logo }} card-logo{{ end }}"{{ with .Params.category }} data-category="{{ . }}"{{ end }}>
   <a href="{{ .RelPermalink }}">
     <div class="card-img">
