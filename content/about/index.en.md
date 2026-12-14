@@ -35,22 +35,22 @@ The typical LAIR research workflow
 
 {{% details title="Thin sheet architectural structures." %}}
 
-Thin sheet materials and especially thin sheet metals are mostly viewed as finishing materials that control the aesthetics and protect architectural structures. This strand of research aims to create self standing structural skins that use only very thin sheet material for both structural and aesthetic (closure) purposes.
+Thin sheet materials and especially thin sheet metals are mostly viewed as finishing materials that control the aesthetics and protect architectural structures. This strand of research aims to create self standing structural skins that use only very thin sheet material for both structural and aesthetic (closure) purposes, as in the [A(fin)ne]({{< ref "/projects/afinne" >}}), [NœudAL]({{< ref "/projects/noeudal" >}}) and [Cnidaria]({{< ref "/projects/cnidaria-pavilion" >}}) pavilions.
 
 {{% /details %}}
 {{% details title="Geometric methods for structural design." %}}
 
-This strand of research continues the work started by LAIR director Andrei Nejur at the University of Pennsylvania Weitzman School of Design. The work aims to extend the current structural form-finding paradigm using graphical methods and more precisely 3d graphic statics through reciprocal polyhedral systems. The research is developed as a collaboration with Polyhedral Structures Laboratory at the University of Pennsylvania.
+This strand of research continues the work started by LAIR director Andrei Nejur at the University of Pennsylvania Weitzman School of Design. The work aims to extend the current structural form-finding paradigm using graphical methods and more precisely 3d graphic statics through reciprocal polyhedral systems. The research is developed as a collaboration with Polyhedral Structures Laboratory at the University of Pennsylvania, and its methods are available in the [PolyFrame]({{< ref "/tools/polyframe" >}}) plugin.
 
 {{% /details %}}
 {{% details title="Fabrication-aware structural form-finding." %}}
 
-This research project works to extend current structural form-finding methods (like 3d graphic statics) with fabrication and assembly constraints. The idea is that design space exploration done with architectural and structural intent should be able to include fabrication and assembly logic. The research aims to translate the limitations induced by the physical processes of production into digital constraints for the form-finding processes thus ensuring the production of fabricable architectural and structural form.
+This research project works to extend current structural form-finding methods (like 3d graphic statics) with fabrication and assembly constraints. The idea is that design space exploration done with architectural and structural intent should be able to include fabrication and assembly logic. The research aims to translate the limitations induced by the physical processes of production into digital constraints for the form-finding processes thus ensuring the production of fabricable architectural and structural form. Tools such as [Ivy]({{< ref "/tools/ivy" >}}) and [Tetra]({{< ref "/tools/tetra" >}}) grew out of this work.
 
 {{% /details %}}
 {{% details title="Circular design methods for nonstandard shape fabrication." %}}
 
-To make architecture more sustainable the integration of circular economy principles like material reuse is paramount. This research project investigates material reuse for complex and nonstandard architectural forms. How can constrained kits of reclaimed construction materials shape the form-finding and optimization processes for non-standard architectural form?
+To make architecture more sustainable the integration of circular economy principles like material reuse is paramount. This research project investigates material reuse for complex and nonstandard architectural forms. How can constrained kits of reclaimed construction materials shape the form-finding and optimization processes for non-standard architectural form? The [Dual·R Pavilion]({{< ref "/projects/dualr-pavilion" >}}) was designed to be built from reclaimed timber and reused mesh banners.
 
 {{% /details %}}
 {{% details title="Human augmentation for construction (XR)." %}}

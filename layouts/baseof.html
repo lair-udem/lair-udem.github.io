@@ -26,7 +26,9 @@
   <link rel="preload" href="{{ "fonts/space-grotesk-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-  {{- with resources.Get "img/logo.png" }}{{ with .Resize "64x webp" }}<link rel="icon" href="{{ .RelPermalink }}">{{ end }}{{ end }}
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="48x48">
+  <link rel="icon" href="{{ "icon-512.png" | relURL }}" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
 </head>
 <body class="{{ if .IsHome }}is-home{{ end }}">
   <a class="skip" href="#main">{{ i18n "skip" }}</a>
