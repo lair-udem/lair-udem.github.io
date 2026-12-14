@@ -1,0 +1,9 @@
+---
+# cPanel "Git Version Control" deploy file for the `cpanel` branch.
+# "Deploy HEAD Commit" copies the built site into public_html.
+# It only adds and overwrites files: it never deletes anything, so other folders
+# in public_html (fac/, reply/) are left untouched.
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/
+    - /bin/cp -R site/. $DEPLOYPATH

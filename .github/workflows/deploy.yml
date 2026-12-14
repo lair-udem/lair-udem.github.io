@@ -1,4 +1,7 @@
-# Builds the site with Hugo and publishes it to GitHub Pages on every push to main.
+# Builds the site with Hugo on every push to main and publishes it twice:
+# - to GitHub Pages (https://lair-udem.github.io/), the preview;
+# - to the `cpanel` branch, built for https://lair.umontreal.ca/, which cPanel's
+#   Git Version Control pulls and copies into public_html (see docs/deploy-cpanel.md).
 name: Deploy site
 
 on:
@@ -7,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -41,6 +44,25 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+      - name: Build for cPanel (lair.umontreal.ca)
+        run: |
+          hugo --minify --baseURL "https://lair.umontreal.ca/" -d public-cpanel
+          python3 scripts/htaccess.py public-cpanel
+      - name: Publish to the cpanel branch
+        env:
+          REPO: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          git clone -q --depth 1 --branch cpanel "$REPO" deploy-branch || { mkdir deploy-branch && git -C deploy-branch init -q -b cpanel && git -C deploy-branch remote add origin "$REPO"; }
+          rm -rf deploy-branch/site
+          cp -R public-cpanel deploy-branch/site
+          cp deploy/cpanel/.cpanel.yml deploy/cpanel/README.md deploy-branch/
+          cd deploy-branch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes for cPanel"; exit 0; fi
+          git commit -q -m "Site build from ${GITHUB_SHA::7}"
+          git push -q origin cpanel
 
   deploy:
     needs: build

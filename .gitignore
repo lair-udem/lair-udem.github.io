@@ -6,3 +6,5 @@ deploy.local.*
 inbox/*
 !inbox/README.md
 .claude/
+public-cpanel/
+deploy-branch/

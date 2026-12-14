@@ -45,3 +45,6 @@ front matter fields, images and translations. Follow it exactly so the site stay
 
 Pushing to the `main` branch on GitHub (`lair-udem/lair-udem.github.io`) builds and publishes the site
 automatically in about a minute (`.github/workflows/deploy.yml`). Check the Actions tab if it fails.
+The same workflow commits a copy built for https://lair.umontreal.ca/ to the `cpanel` branch; the user pulls it
+into the cPanel hosting with Git Version Control (`docs/deploy-cpanel.md`). Never edit the `cpanel` branch by hand.
+`public_html` on cPanel also holds `fac/` and `reply/`, which are not part of this repository: never delete them.
