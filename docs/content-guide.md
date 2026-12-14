@@ -156,6 +156,7 @@ are required:
 - title: Ultralight folded aluminium nodes for bespoke geometries. The NœudAL Pavilion
   authors: Andrei Nejur
   year: 2023
+  type: conference                          # journal | conference | chapter | book
   venue: ACADIA 2023 Habits of the Anthropocene
   doi: 10.52842/conf.acadia.2023.xxx        # without https://doi.org/
   pdf: https://papers.cumincad.org/...      # or put the PDF in static/papers/ and write /papers/file.pdf
@@ -168,7 +169,9 @@ are required:
     @inproceedings{...}
 ```
 
-The page groups publications by year, adds a filter box, and makes abstracts and BibTeX expandable.
+The page groups publications by year, adds type buttons (one per `type` present) and a filter box, and makes
+abstracts and BibTeX expandable. Always set `type`; without it the entry only shows under "All".
+To find a DOI from a title, search the title on https://search.crossref.org.
 Publications are not translated (titles stay in their original language).
 
 ## Images

@@ -1,10 +1,18 @@
 # LAIR publications. One entry per publication, newest first.
-# Fields: title, authors, year, venue, doi | pdf | url, image (assets/publications/...), related (project/tool folder names), abstract, bibtex
+# Fields: title, authors, year, type (book | chapter | journal | conference), venue, doi | pdf | url, image (assets/publications/...), related (project/tool folder names), abstract, bibtex
 # See docs/content-guide.md
 
+- title: Adaptive Fabrication-Oriented Decomposition of Volumetric Meshes Using a Multi-Agent LLM Framework
+  authors: Reza Taghavifard, Andrei Nejur
+  year: 2026
+  type: conference
+  venue: SIGraDi 2026, Universidad de Chile, Santiago
 - title: A Strategy for Decomposition and Fabrication of Volumetric Meshes with Flat Sheet Materials
   authors: Reza Taghavifard, Andrei Nejur
   year: 2025
+  type: conference
+  venue: eCAADe 2025 (Ankara)
+  doi: 10.52842/conf.ecaade.2025.2.263
   image: publications/ecaade225_volumetric_fab.jpg
   abstract: |-
     3D meshes are widely used in computational design for creating complex architectural and structural forms. When these forms are built from flat sheet materials, the mesh must be divided into pieces that can be fabricated. While many methods exist for splitting surface meshes, there is a lack of solutions for volumetric meshes, especially those from 3D Graphic Statics, which provide structural strength and spatial depth. This research presents a graph-based method for breaking down multi-layer volumetric meshes into flat, buildable segments. First, redundant faces are removed using a weighted rule that balances structure and material savings. The mesh is then represented as a dual graph, with special handling for complex connections to fit standard graph algorithms. We use a customized segmentation algorithm that groups faces based on geometry and connectivity, forming segments that are both structurally sound and easy to fabricate. Each segment is further processed to ensure it can be unfolded flat and assembled from sheet material. A case study shows that this approach can reduce material use by 42% while maintaining structural performance, producing 35 segments. Our framework supports the practical construction of spatial mesh structures from sheet materials and expands mesh decomposition methods to force-based designs.
@@ -12,6 +20,7 @@
     double-layer shell structures
   authors: Reza Taghavifard, Andrei Nejur
   year: 2025
+  type: journal
   venue: Journal of Building Engineering
   doi: 10.1016/j.jobe.2025.113198
   image: publications/reza_graph_duallayer.jpg
@@ -19,10 +28,17 @@
     Discretization for fabrication and optimizing component arrangements in shell structures are crucial for enhancing structural performance and reducing material usage. Efficient optimization can significantly improve load-bearing capacity and overall stability while minimizing weight and cost. This research proposes a graph-based multi-objective genetic algorithm to optimize the arrangement and segmentation of the support layer in double-layer shell structures made of sheet material. Each solution in the algorithm’s search space represents a double-layer thin sheet metal shell with a common main shell and a unique support layer. The support layer is composed of a set of meshes reconstructed from graph segments derived from the decomposition of the dual graph of the shell’s support layer. Various subgraph arrangements are explored through crossover and mutation operations designed for graphs. The population is refined using non-dominated sorting and front ranking to identify optimal solutions. The objectives are to minimize the maximum displacement under the structure’s own weight and to reduce its overall mass. Structural analysis is used to evaluate the alternatives. The algorithm efficiently explores the solution space, producing Pareto fronts that represent optimal trade-offs between these conflicting objectives. The results demonstrate the method’s effectiveness in achieving a balanced design that meets both structural and weight constraints.
   bibtex: |-
     @article{Taghavifard_Nejur_2025, title={A graph-based multi-objective genetic algorithm for optimizing the structural performance in double-layer shell structures}, ISSN={2352-7102}, DOI={https://doi.org/10.1016/j.jobe.2025.113198}, journal={Journal of Building Engineering}, author={Taghavifard, Reza and Nejur, Andrei}, year={2025}, pages={113198} }
+- title: Optimized Assembly Sequence for Self-Interlocking SL Blocks in Robotic Fabrication
+  authors: Sama Rajabi, Ayda Aliasgarian, Reza Taghavifard, Andrei Nejur
+  year: 2025
+  type: conference
+  venue: CDRF 2025 – Transindividual Intelligence (Springer, 2026)
+  doi: 10.1007/978-981-92-0615-5_7
 - title: A new structural and assembly system for load bearing, architectural “deep-skins” – The Cnidaria
     pavilion
   authors: Andrei Nejur, Szende Szentesi, Reza Taghavifard, Thomas Balaban, Patrick Harrop
   year: 2024
+  type: conference
   venue: Proceedings of the ACADIA 2024 Conference
   pdf: https://lair.umontreal.ca/wp-content/uploads/2025/03/Cnidaria-1.pdf
   image: publications/fig_assembly.png
@@ -35,7 +51,9 @@
 - title: Ultralight folded aluminium nodes for bespoke geometries. The NœudAL Pavilion
   authors: Nejur Andrei
   year: 2023
+  type: conference
   venue: 'ACADIA 2023: Habits of the Anthropocene'
+  doi: 10.52842/conf.acadia.2023.1.174
   pdf: https://papers.cumincad.org/data/works/att/acadia23_v1_174.pdf
   image: publications/fig_3v_node_web_min.png
   related:
@@ -48,6 +66,7 @@
     of Patrimonial Buildings
   authors: Szentesi-Nejur Szende, Nejur Andrei, De Luca Francesco, Madelat, Payam
   year: 2023
+  type: conference
   venue: eCAADe 2023
   doi: 10.52842/conf.ecaade.2023.2.105
   pdf: https://papers.cumincad.org/data/works/att/ecaade2023_389.pdf
@@ -59,6 +78,7 @@
 - title: Heteromorph, Temporary shelters made of reclaimed heterogeneous materials
   authors: Gaudreault Grégoire, Nejur Andrei
   year: 2023
+  type: conference
   venue: eCAADe 2023
   doi: 10.52842/conf.ecaade.2023.2.059
   pdf: https://papers.cumincad.org/data/works/att/ecaade2023_326.pdf
@@ -70,7 +90,9 @@
 - title: Structurally aware fabrication for large-scale, curved architectural skins
   authors: Nejur, Andrei
   year: 2023
+  type: chapter
   venue: Advances in Architectural Geometry 2023
+  doi: 10.1515/9783111162683-001
   pdf: https://library.oapen.org/bitstream/handle/20.500.12657/76975/9783111162683.pdf?sequence=1#page=12
   image: publications/fig06_detailstripe_with-text_updated.jpg
   abstract: |-
@@ -80,7 +102,9 @@
 - title: Structural folding for architectural applications
   authors: Nejur, Andrei
   year: 2023
-  venue: Engineering Proceedings
+  type: journal
+  venue: Engineering Proceedings 43(1) – 15th International Aluminium Conference, Québec
+  doi: 10.3390/engproc2023043027
   image: publications/final-prototypes-afine-noeudal.jpg
   abstract: |-
     The environmental impact of the construction industry (CI) is no longer a matter of debate. On the other hand, society is in a constant race to build bigger and more audaciously. To mitigate these competing directions CI is turning to geometry and computation to reduce new material consumption and to improve the structural properties of buildings. Aluminum with its remarkable weight to stiffness ratio and its natural anticorrosive properties is at the forefront of this endeavor. For structural applications aluminum is mainly used in its extruded form while the rolled (sheet) material is preferred for architectural finishings and non-structural applications due to its low stiffness. However, with the advent of computational design and ubiquitous 2d CNC cutting, sheet metal can be used for bespoke architectural applications that combine aesthetic, structural, and environmental innovations. This paper will present two research projects developed in an academic setting at University of Montreal’s School of Architecture that use low thickness aluminum sheet to build bespoke architectural structures. The first project highlights an innovative use of surface discretization and assembly tabs to induce stiffness in large scale doubly curved architectural surfaces and thus produce complex, free-standing aluminum surfaces with no sup-port structure. The second project introduces a new folded low-tech, ultralight aluminum node (300-400 gr) that is used to produce complex reticular wooden structures with nonstandard angles, using reclaimed 2×4 wooden studs. Both projects culminated with full scale research de-monstrators, architectural pavilions exhibited on the university campus in 2021 and 2022.
@@ -98,6 +122,7 @@
 - title: The A(fin)ne Pavilion – Pandemic adapted architectural studio fabrication
   authors: Nejur, Andrei and Balaban, Thomas
   year: 2022
+  type: conference
   venue: 'Co-creating the Future: Inclusion in and through Design (eCAADe 2022)'
   pdf: https://papers.cumincad.org/data/works/att/ecaade2022_52.pdf
   image: publications/soapformstripes-e1669744801379.jpg
@@ -110,6 +135,7 @@
 - title: WoodN – In search of a constructive system for a sustainable temporary architecture
   authors: Caroline St-Hilaire and Andrei Nejur
   year: 2022
+  type: conference
   venue: 'eCAADe 2022: Co-creating the Future'
   pdf: https://papers.cumincad.org/data/works/att/ecaade2022_118.pdf
   image: publications/woodn.jpg
@@ -122,6 +148,7 @@
 - title: PolyFrame, Efficient Computation for 3D Graphic Statics
   authors: Nejur, Andrei and Masoud Akbarzadeh
   year: 2021
+  type: journal
   venue: Computer-Aided Design
   doi: 10.1016/j.cad.2021.103003
   image: publications/editbarpolyframe.jpg
@@ -134,6 +161,7 @@
 - title: The F8LD mask – Parametrized on-body design for personal protection
   authors: Nejur, Andrei and Szentesi-Nejur, Szende
   year: 2021
+  type: conference
   venue: CAADRIA 2021
   doi: 10.52842/conf.caadria.2021.1.503
   pdf: https://papers.cumincad.org/data/works/att/caadria2021_341.pdf
@@ -148,6 +176,7 @@
     study in Montreal
   authors: Szentesi-Nejur, Szende, De Luca, Francesco and Nejur, Andrei
   year: 2021
+  type: conference
   venue: eCAADe 2021
   doi: 10.52842/conf.ecaade.2021.2.105
   pdf: http://papers.cumincad.org/data/works/att/ecaade2021_197.pdf
@@ -160,6 +189,8 @@
   authors: Mohammad BOLHASSANI, Cory BYRNES, Joseph Robert YOST, Masoud AKBARZADEH, Jens SCHNEIDER, Andrei
     NEJUR
   year: 2019
+  type: conference
+  venue: IASS Symposium 2019 – Structural Membranes 2019, Barcelona
   pdf: http://congress.cimne.com/Formandforce2019/admin/files/fileabstract/a451.pdf
   image: publications/hgu_testing_1.jpg
   abstract: |-
@@ -167,11 +198,20 @@
   bibtex: '@article{bolhassanibehavior, title={Behavior of Modular Components in a Funicular Glass Bridge},
     author={BOLHASSANI, Mohammad and BYRNES, Cory and YOST, Joseph Robert and AKBARZADEH, Masoud and SCHNEIDER,
     Jens and NEJUR, Andrei} }'
+- title: The Design of an Ultra-Transparent Funicular Glass Structure
+  authors: Masoud Akbarzadeh, Mohammad Bolhassani, Andrei Nejur, James R. Yost, Charles Byrnes, Jens Schneider,
+    Ulrich Knaack, Christopher Borg Costanzi
+  year: 2019
+  type: conference
+  venue: Structures Congress 2019, Orlando
+  doi: 10.1061/9780784482247.037
 - title: Constrained Manipulation of Polyhedral Systems
   authors: Andrei Nejur, Masoud Akbarzadeh
   year: 2018
-  venue: Proceedings of IASS Annual Symposia
+  type: conference
+  venue: Proceedings of the IASS Symposium 2018
   pdf: https://lair.umontreal.ca/wp-content/uploads/2022/12/IASS2018_FullPaper_260-1.pdf
+  url: https://www.ingentaconnect.com/content/iass/piass/2018/00002018/00000016/art00016
   image: publications/constrained-manipulation-of-polyhedral-systems.png
   abstract: |-
     This paper presents a method for the manipulation of groups of polyhedral cells that allows geometric transformation while preserving the planarity constraints of the cells and maintaining the equilibrium direction of the edges for the reciprocity of the form and force diagrams. The paper expands on previously investigated single-cell manipulations and considers the effects of these transformations in adjacent cells and the whole system. All the transformations discussed in this paper maintain the initial topology of the input system. The result of this research can be applied to both form and force diagrams to investigate various geometric transformations resulting in convex or complex (self-intersecting) polyhedra as a group. The product of this research allows intuitive user interaction in working with form and force diagrams in the early stages of geometric structural design in 3D.
@@ -181,6 +221,8 @@
     floor plan layout in urban environments
   authors: Francesco De Luca, Andrei Nejur, Timur Dogan
   year: 2018
+  type: conference
+  venue: eCAADe 2018
   doi: 10.52842/conf.ecaade.2018.2.585
   pdf: http://papers.cumincad.org/data/works/att/ecaade2018_329.pdf
   image: publications/facade-floor-cluster.jpg
@@ -191,7 +233,9 @@
 - title: 'Structural Behavior of a Cast-in-Place Funicular Polyhedral Concrete: Applied 3D Graphic Statics'
   authors: Mohammad Bolhassani, Ali Tabatabai Ghomi, Andrei Nejur, Masoud Akbarzadeh
   year: 2018
-  venue: Proceedings of IASS Annual Symposia
+  type: conference
+  venue: Proceedings of the IASS Symposium 2018
+  url: https://www.ingentaconnect.com/content/iass/piass/2018/00002018/00000016/art00014
   image: publications/load_test.jpg
   abstract: |-
     Although geometry-based structural design methods like 3D Graphic Statics (3DGS) allow for exploring a variety of spatial funicular geometry and their force equilibria. However, the material properties are not involved in the geometric form finding and there is no experimental data on the actual mechanical behavior of such systems. This paper will explore the structural performance of a funicular polyhedral geometry using experimental testing. The geometry of the physical prototype for the presented study is designed using 3DGS method. The specimen is constructed as a cast-in-place concrete structure, and the geometry of the sample is comparable to the standard concrete cylindrical test. High-performance, self-consolidating concrete is used for casting. Experimental results validated the 3DGS force distribution in the structure and showed that the magnitude of internal force in the members of the sample can be accurately predicted by 3DGS as long as the ultimate strength of the specimen is known.
@@ -201,7 +245,8 @@
     Founded Forms
   authors: Ghomi, Ali Tabatabaie; Bolhassani, Mohammad; Nejur, Andrei;Akbarzadeh, Masoud
   year: 2018
-  venue: Proceedings of IASS Annual Symposia
+  type: conference
+  venue: Proceedings of the IASS Symposium 2018
   pdf: https://www.ingentaconnect.com/content/iass/piass/2018/00002018/00000016/art00015
   image: publications/aliiasspaper.jpg
   abstract: |-
@@ -212,6 +257,7 @@
     in generative architectural design'
   authors: Nejur, Andrei and Steinfeld, Kyle
   year: 2017
+  type: conference
   venue: ACADIA 2017
   doi: 10.52842/conf.acadia.2017.446
   pdf: http://papers.cumincad.org/data/works/att/acadia17_446.pdf
@@ -222,9 +268,17 @@
     This paper presents progress in the development of practical applications for graph representations of meshes for a variety of problems relevant to generative architectural design (GAD). In previous work (Nejur and Steinfeld 2016), the authors demonstrated that while approaches to marrying mesh and graph representations drawn from computer graphics (CG) can be effective within the domains of applications for which they have been developed, they have not adequately addressed wider classes of problems in GAD. There, the authors asserted that a generalized framework for working with graph representations of meshes can effectively bring recent advances in mesh segmentation to bear on GAD problems, a utility demonstrated through the development of a plug-in for the visual programming environment Grasshopper. Here, we describe a number of implemented solutions to mesh segmentation and transformation problems, articulated as a series of additional features developed as a part of this same software. Included are problems of mesh segmentation approached through the creation of acyclic connected graphs (trees); problems of mesh transformations, such as those that unfold a segmented mesh in anticipation of fabrication; and problems of geometry generation in relation to a segmented mesh, as demonstrated through a generalized approach to mesh weaving. We present these features in the context of their potential applications in GAD and provide a limited set of examples for their use.
   bibtex: |-
     @inproceedings{Nejur_Steinfeld_2017, address={Cambridge (Massachusetts), USA}, title={Ivy: Progress in Developing Practical Applications for a Weighted-Mesh Representation for Use in Generative Architectural Design}, url={http://papers.cumincad.org/cgi-bin/works/paper/acadia17_446}, DOI={10.52842/conf.acadia.2017.446}, author={Nejur, Andrei and Steinfeld, Kyle}, year={2017}, pages={446–455} }
+- title: Digitalul ca performanță în arhitectură
+  authors: Andrei Nejur
+  year: 2017
+  type: book
+  venue: UTPress, Cluj-Napoca – ISBN 978-606-737-219-9
+  abstract: Book in Romanian (*The Digital as Performance in Architecture*).
 - title: 'Ivy: Bringing a Weighted-Mesh Representations to Bear on Generative Architectural Design Applications'
   authors: Nejur, Andrei and Steinfeld, Kyle
   year: 2016
+  type: conference
+  venue: 'ACADIA 2016: Posthuman Frontiers'
   doi: 10.52842/conf.acadia.2016.140
   pdf: http://papers.cumincad.org/data/works/att/acadia16_140.pdf
   image: publications/ivygraphsegment.jpg
@@ -234,3 +288,19 @@
     Mesh segmentation has become an important and well-researched topic in computational geometry in recent years (Agathos et al. 2008). As a result, a number of new approaches have been developed that have led to innovations in a diverse set of problems in computer graphics (CG) (Sharmir 2008). Specifically, a range of effective methods for the division of a mesh have recently been proposed, including by K-means (Shlafman et al. 2002), graph cuts (Golovinskiy and Funkhouser 2008; Katz and Tal 2003), hierarchical clustering (Garland et al. 2001; Gelfand and Guibas 2004; Golovinskiy and Funkhouser 2008), primitive fitting (Athene et al. 2004), random walks (Lai et al.), core extraction (Katz et al.) tubular multi-scale analysis (Mortara et al. 2004), spectral clustering (Liu and Zhang 2004), and critical point analysis (Lin et al. 20070, all of which depend upon a weighted graph representation, typically the dual of a given mesh (Sharmir 2008). While these approaches have been proven effective within the narrowly defined domains of application for which they have been developed (Chen 2009), they have not been brought to bear on wider classes of problems in fields outside of CG, specifically on problems relevant to generative architectural design. Given the widespread use of meshes and the utility of segmentation in GAD, by surveying the relevant and recently matured approaches to mesh segmentation in CG that share a common representation of the mesh dual, this paper identifies and takes steps to address a heretofore unrealized transfer of technology that would resolve a missed opportunity for both subject areas. Meshes are often employed by architectural designers for purposes that are distinct from and present a unique set of requirements in relation to similar applications that have enjoyed more focused study in computer science. This paper presents a survey of similar applications, including thin-sheet fabrication (Mitani and Suzuki 2004), rendering optimization (Garland et al. 2001), 3D mesh compression (Taubin et al. 1998), morphin (Shapira et al. 2008) and mesh simplification (Kalvin and Taylor 1996), and distinguish the requirements of these applications from those presented by GAD, including non-refinement in advance of the constraining of mesh geometry to planar-quad faces, and the ability to address a diversity of mesh features that may or may not be preserved. Following this survey of existing approaches and unmet needs, the authors assert that if a generalized framework for working with graph representations of meshes is developed, allowing for the interactive adjustment of edge weights, then the recent developments in mesh segmentation may be better brought to bear on GAD problems. This paper presents work toward the development of just such a framework, implemented as a plug-in for the visual programming environment Grasshopper.
   bibtex: |-
     @inproceedings{Nejur_Steinfeld_2016, address={Ann Arbor (Michigan), USA}, title={Ivy: Bringing a Weighted-Mesh Representations to Bear on Generative Architectural Design Applications}, url={http://papers.cumincad.org/cgi-bin/works/paper/acadia16_140}, DOI={10.52842/conf.acadia.2016.140}, author={Nejur, Andrei and Steinfeld, Kyle}, year={2016}, pages={140–151} }
+- title: Autorul de arhitectură în epoca digitală
+  authors: Andrei Nejur
+  year: 2016
+  type: book
+  venue: UTPress, Cluj-Napoca – ISBN 978-606-737-204-5
+  abstract: Book in Romanian (*The Author of Architecture in the Digital Age*).
+- title: Analysis of the Structural Performance of a Pedestrian Bridge
+  authors: Mircea Călin, Andrei Nejur
+  year: 2012
+  type: conference
+  venue: 'IASS-APCS 2012: From Spatial Structures to Space, Seoul'
+- title: Morphology and Urban Planning of a Pedestrian Bridge
+  authors: Andrei Nejur, Mircea Călin
+  year: 2012
+  type: conference
+  venue: 'IASS-APCS 2012: From Spatial Structures to Space, Seoul'

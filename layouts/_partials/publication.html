@@ -1,6 +1,6 @@
 {{- /* One publication entry. Context: dict "p" entry "page" page. */ -}}
 {{- $p := .p }}
-<article class="pub" data-search="{{ lower (printf "%s %s %s %v" $p.title $p.authors ($p.venue | default "") ($p.year | default "")) }}">
+<article class="pub" data-type="{{ $p.type }}" data-search="{{ lower (printf "%s %s %s %v" $p.title $p.authors ($p.venue | default "") ($p.year | default "")) }}">
   <div class="pub-img">
     {{- with $p.image }}{{ with resources.Get . }}
     {{ partial "img.html" (dict "res" . "alt" "" "widths" (slice 240 480) "sizes" "200px") }}
@@ -9,7 +9,7 @@
   <div class="pub-body">
     <h3>{{ $p.title }}</h3>
     <p class="authors">{{ $p.authors }}</p>
-    <p class="meta">{{ with $p.venue }}{{ . }}{{ end }}{{ with $p.year }}{{ if $p.venue }} · {{ end }}{{ . }}{{ end }}</p>
+    <p class="meta">{{ with $p.type }}<span class="pub-type">{{ i18n (printf "pubType_%s" .) }}</span>{{ end }}{{ with $p.venue }}{{ . }}{{ end }}</p>
     <p class="pub-links">
       {{- with $p.doi }}<a href="https://doi.org/{{ . }}" rel="noopener">DOI</a>{{ end }}
       {{- with $p.pdf }}<a href="{{ . }}" rel="noopener">PDF</a>{{ end }}

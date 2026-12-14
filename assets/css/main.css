@@ -241,7 +241,10 @@ main { min-height: 60vh; }
 @media (max-width: 760px) { .person { grid-template-columns: minmax(0, 1fr); } .person-side { position: static; } .person-side .member-img { max-width: 260px; } }
 
 /* ---------- Publications ---------- */
-.pub-filter { width: 100%; max-width: 520px; font: inherit; font-size: 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 4px; margin-bottom: 8px; }
+.pub-tools { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.pub-tools .filters { margin: 0; }
+.pub .meta .pub-type { color: var(--ink); margin-right: .7em; }
+.pub-filter { flex: 1 1 260px; width: 100%; max-width: 420px; font: inherit; font-size: 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 4px; }
 .pub-year h2 { font-size: 18px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); }
 .pub-year[hidden], .pub[hidden] { display: none; }
 .pubs { display: grid; gap: 26px; }

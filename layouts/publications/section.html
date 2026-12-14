@@ -2,7 +2,16 @@
 <div class="wrap">
   <header class="page-head"><h1>{{ .Title }}</h1></header>
   {{ with .Content }}<div class="prose lead">{{ . }}</div>{{ end }}
+  <div class="pub-tools">
+  <div class="filters pub-types" role="group" aria-label="{{ i18n "publicationType" }}">
+    <button type="button" class="is-active" aria-pressed="true" data-type="">{{ i18n "all" }}</button>
+    {{- range slice "journal" "conference" "chapter" "book" }}
+    {{- $t := . }}{{ if where hugo.Data.publications "type" $t }}
+    <button type="button" aria-pressed="false" data-type="{{ $t }}">{{ i18n (printf "pubType_%s_plural" $t) }}</button>
+    {{- end }}{{ end }}
+  </div>
   <input class="pub-filter" type="search" placeholder="{{ i18n "searchPublications" }}" aria-label="{{ i18n "searchPublications" }}">
+  </div>
   {{- $pubs := hugo.Data.publications }}
   {{- $years := slice }}
   {{- range $pubs }}{{ $years = $years | append (.year | default 0) }}{{ end }}

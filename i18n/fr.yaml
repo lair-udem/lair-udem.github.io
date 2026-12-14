@@ -35,3 +35,12 @@ notFoundText: Cette page n'existe pas ou a été déplacée.
 backHome: Retour à l'accueil
 rss: Fil RSS
 home: Accueil
+publicationType: Type de publication
+pubType_journal: Article de revue
+pubType_conference: Article de conférence
+pubType_chapter: Chapitre de livre
+pubType_book: Livre
+pubType_journal_plural: Articles de revue
+pubType_conference_plural: Articles de conférence
+pubType_chapter_plural: Chapitres de livre
+pubType_book_plural: Livres

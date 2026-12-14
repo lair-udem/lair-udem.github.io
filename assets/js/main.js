@@ -89,14 +89,23 @@
     });
   }
 
-  // Publication filter
+  // Publication filter: type buttons + text search, combined
   const pf = document.querySelector('.pub-filter');
   if (pf) {
     const pubs = [...document.querySelectorAll('.pub-year .pub')];
-    pf.addEventListener('input', () => {
+    const types = document.querySelector('.pub-types');
+    let type = '';
+    const apply = () => {
       const q = pf.value.trim().toLowerCase();
-      pubs.forEach((p) => { p.hidden = q && !p.dataset.search.includes(q); });
+      pubs.forEach((p) => { p.hidden = (q && !p.dataset.search.includes(q)) || (type && p.dataset.type !== type); });
       document.querySelectorAll('.pub-year').forEach((y) => { y.hidden = !y.querySelector('.pub:not([hidden])'); });
+    };
+    pf.addEventListener('input', apply);
+    types && types.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      type = b.dataset.type;
+      types.querySelectorAll('button').forEach((x) => { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', x === b); });
+      apply();
     });
   }
 

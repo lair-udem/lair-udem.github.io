@@ -35,3 +35,12 @@ notFoundText: This page does not exist or has moved.
 backHome: Back to the home page
 rss: RSS feed
 home: Home
+publicationType: Publication type
+pubType_journal: Journal article
+pubType_conference: Conference paper
+pubType_chapter: Book chapter
+pubType_book: Book
+pubType_journal_plural: Journal articles
+pubType_conference_plural: Conference papers
+pubType_chapter_plural: Book chapters
+pubType_book_plural: Books
