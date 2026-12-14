@@ -15,7 +15,7 @@ LAIR, the Laboratory for Architecture Informatics and Robotics is a research uni
 
 As its name suggests the laboratory works to improve the processes of creation and production of architectural form through computation and robotic fabrication.
 
-The unit conducts research in several directions of interest related to architectural and structural form finding, digital fabrication, algorithm-enhanced low-tech craft, and circular construction processes. The typical research development at LAIR loops between digital processes like algorithm development and geometry investigations, and material processes like prototyping and assembly techniques.
+The unit conducts research in several directions of interest related to architectural and structural form finding, digital fabrication, algorithm-enhanced low-tech craft, circular construction processes, XR-assisted construction, environmental performance and artificial intelligence. The typical research development at LAIR loops between digital processes like algorithm development and geometry investigations, and material processes like prototyping and assembly techniques.
 
 The main research production of LAIR consists of free software tools for the AEC industry in the form of extensions for well known CAD platforms like Rhino3d. Research demonstrators produced by the lab are used to test research hypotheses and tools and as a vehicle for research dissemination.
 
@@ -45,11 +45,31 @@ This strand of research continues the work started by LAIR director Andrei Nejur
 {{% /details %}}
 {{% details title="Fabrication-aware structural form-finding." %}}
 
-This research project works to extend current structural form-finding methods (like 3d graphic statics) with fabrication and assembly constraints. The idea is that design space exploration done with architectural and structural intent should be able to include fabrication and assembly logic. The research aims to translate the limitations induces by the physical processes of production into digital constraints for the form-finding processes thus ensuring the production of fabricable architectural and structural form.
+This research project works to extend current structural form-finding methods (like 3d graphic statics) with fabrication and assembly constraints. The idea is that design space exploration done with architectural and structural intent should be able to include fabrication and assembly logic. The research aims to translate the limitations induced by the physical processes of production into digital constraints for the form-finding processes thus ensuring the production of fabricable architectural and structural form.
 
 {{% /details %}}
 {{% details title="Circular design methods for nonstandard shape fabrication." %}}
 
-To make architecture more sustainable the integration of circular economy principle like material reuse is paramount. This research project investigates material reuse for complex and nonstandard architectural forms. How can constrained kits of reclaimed construction materials shape the form-finding and optimization processes for non-standard architectural form?
+To make architecture more sustainable the integration of circular economy principles like material reuse is paramount. This research project investigates material reuse for complex and nonstandard architectural forms. How can constrained kits of reclaimed construction materials shape the form-finding and optimization processes for non-standard architectural form?
+
+{{% /details %}}
+{{% details title="Human augmentation for construction (XR)." %}}
+
+Digital fabrication usually means replacing hands with machines. This strand looks at the opposite: using augmented and mixed reality to give builders the precision of a digital model while keeping manual craft, low-cost tools and on-site improvisation. Holographic guidance, live feedback and human–robot collaboration let non-experts assemble complex, nonstandard structures by hand, as in the [Dual·R Pavilion]({{< ref "/projects/dualr-pavilion" >}}).
+
+{{% /details %}}
+{{% details title="Environmental performance-driven design." %}}
+
+Architectural form shapes how a building uses light, heat and material. This strand integrates environmental simulation into early design and form finding: daylight distribution and uniformity, building envelope performance, and the behaviour of bio-based and earthen materials such as rammed earth in cold climates. The aim is design tools in which environmental performance acts as a driver of form, not a check after the fact.
+
+{{% /details %}}
+{{% details title="AI for design and robotic fabrication." %}}
+
+Machine learning opens new ways to explore and build complex design spaces. LAIR develops AI methods that support architects rather than replace them: generative models to navigate families of structural shells, multi-agent language models that turn a designer's written intent into fabrication-ready decompositions, and AI-assisted digital twins that let robots predict deviations and adapt their toolpaths during production.
+
+{{% /details %}}
+{{% details title="Computational design for health and rehabilitation." %}}
+
+The lab's design-to-fabrication workflows also apply at the scale of the body. With rehabilitation researchers, LAIR develops parametric tools that turn a scan of a patient into a custom, 3D-printable device, such as the [A1 orthosis]({{< ref "/projects/a1-orthosis" >}}), making personalized devices faster and cheaper to produce.
 
 {{% /details %}}
